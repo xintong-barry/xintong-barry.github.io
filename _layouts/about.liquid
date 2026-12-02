@@ -4,7 +4,11 @@ layout: default
 <div class="post about-page optical-home">
   <section class="about-hero" aria-labelledby="about-title">
     <div class="hero-copy">
-      <h1 id="about-title">{{ site.first_name }} {{ site.last_name }} <span class="name-nickname">(Barry)</span></h1>
+      <h1 id="about-title">
+        {{ site.first_name }}
+        {{ site.last_name }}
+        <span class="name-nickname">(Barry)</span>
+      </h1>
       <p class="hero-discipline">{{ page.subtitle }}</p>
       <p class="hero-role">{{ page.role }}</p>
       <div class="hero-links">
@@ -24,7 +28,9 @@ layout: default
       {{ page.introduction | markdownify }}
       {% if page.profile.more_info %}{{ page.profile.more_info }}{% endif %}
       {% if page.social %}
-        <div class="social"><div class="contact-icons">{% include social.liquid %}</div></div>
+        <div class="social">
+          <div class="contact-icons">{% include social.liquid %}</div>
+        </div>
       {% endif %}
     </div>
   </div>

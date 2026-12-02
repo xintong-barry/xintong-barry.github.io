@@ -1,6 +1,10 @@
 // The landscape belongs to the opening photograph. Give the research figures a clean ground.
-body:has(.optical-home)::before { display: none; }
-.site-content:has(.optical-home) { margin-top: 0; }
+body:has(.optical-home)::before {
+  display: none;
+}
+.site-content:has(.optical-home) {
+  margin-top: 0;
+}
 .optical-home {
   --ink: #202b30;
   --muted: #495961;
@@ -22,98 +26,237 @@ body:has(.optical-home)::before { display: none; }
   position: absolute;
   z-index: -1;
   inset: 0 calc(50% - 50vw);
-  background: linear-gradient(90deg, rgba(17,29,37,.94), rgba(20,32,39,.84) 32%, rgba(20,32,39,.12) 72%),
-              url("../img/site-background.webp") center 50% / cover;
+  background:
+    linear-gradient(90deg, rgba(17, 29, 37, 0.94), rgba(20, 32, 39, 0.84) 32%, rgba(20, 32, 39, 0.12) 72%),
+    url("../img/site-background.webp") center 50% / cover;
 }
-.optical-home .hero-copy { max-width: 100%; }
+.optical-home .hero-copy {
+  max-width: 100%;
+}
 .optical-home .about-hero h1 {
   color: white;
   font-size: clamp(3.6rem, 7.4vw, 6rem);
   font-weight: 400;
   line-height: 1.04;
-  margin: 0 0 .8rem;
+  margin: 0 0 0.8rem;
 }
-.optical-home .name-nickname {
+.optical-home .about-hero h1 .name-nickname {
   display: inline-block;
   color: #e2e6e7;
-  font-size: .38em;
-  letter-spacing: -.02em;
+  font-size: 0.38em;
+  letter-spacing: -0.02em;
 }
-.optical-home .hero-discipline { font-size: clamp(1.3rem, 2.6vw, 2rem); line-height: 1.25; margin: 0 0 .3rem; }
-.optical-home .hero-role { margin: 0; font-size: 1rem; }
-.optical-home .hero-links { gap: 1.8rem; margin: 1.6rem 0 0; }
+.optical-home .hero-discipline {
+  color: white;
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+  line-height: 1.25;
+  margin: 0 0 0.3rem;
+}
+.optical-home .hero-role {
+  color: #eef2f3;
+  margin: 0;
+  font-size: 1rem;
+}
+.optical-home .hero-links {
+  gap: 1.8rem;
+  margin: 1.6rem 0 0;
+}
 .optical-home .hero-links a {
   color: white;
-  font-size: .94rem;
+  font-size: 0.94rem;
   text-decoration: underline;
-  text-underline-offset: .4rem;
+  text-underline-offset: 0.4rem;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
 }
-.optical-home .hero-links a:hover { text-decoration-thickness: 2px; }
-.optical-home .hero-links a:focus-visible { outline-color: white; }
+.optical-home .hero-links a:hover {
+  text-decoration-thickness: 2px;
+}
+.optical-home .hero-links a:focus-visible {
+  outline-color: white;
+}
 .optical-home .bio-strip {
   display: flex;
   gap: clamp(1.25rem, 4vw, 3rem);
   align-items: center;
   padding: clamp(2rem, 5vw, 4rem) 0;
 }
-.optical-home .bio-strip figure { margin: 0; flex: 0 0 clamp(5rem, 10vw, 7.5rem); }
-.optical-home .portrait-image { display: block; width: 100%; height: auto; }
-.optical-home .bio-copy { max-width: 70ch; }
-.optical-home .bio-copy p, .optical-home .personal-note, .optical-home .research-section p {
+.optical-home .bio-strip figure {
+  margin: 0;
+  flex: 0 0 clamp(5rem, 10vw, 7.5rem);
+}
+.optical-home .portrait-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.optical-home .bio-copy {
+  max-width: 70ch;
+}
+.optical-home .bio-copy p,
+.optical-home .personal-note,
+.optical-home .research-section p {
   color: var(--muted);
   font-size: 1rem;
   line-height: 1.65;
 }
-.optical-home .bio-copy p { margin: 0; }
-.optical-home .bio-copy a, .optical-home .personal-note a { color: var(--accent); text-decoration: underline; }
-.optical-home .bio-copy .social { text-align: left; margin: .25rem 0 0; }
-.optical-home .bio-copy .contact-icons { display: flex; flex-wrap: wrap; gap: .65rem; font-size: 1.2rem; }
-.optical-home .contact-icons a { display: grid; place-items: center; min-height: 44px; min-width: 32px; }
-.optical-home .contact-icons a i::before { color: var(--accent); }
-.optical-home .home-section { margin: 0 0 clamp(3rem, 7vw, 6rem); }
+.optical-home .bio-copy p {
+  margin: 0;
+}
+.optical-home .bio-copy a,
+.optical-home .personal-note a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.optical-home .bio-copy .social {
+  text-align: left;
+  margin: 0.25rem 0 0;
+}
+.optical-home .bio-copy .contact-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: 1.2rem;
+}
+.optical-home .contact-icons a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 32px;
+}
+.optical-home .contact-icons a i::before {
+  color: var(--accent);
+}
+.optical-home .home-section {
+  margin: 0 0 clamp(3rem, 7vw, 6rem);
+}
 .optical-home .section-heading {
   border-top: 1px solid var(--rule);
   padding-top: 1.25rem;
   margin-bottom: 2rem;
 }
-.optical-home .section-heading h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; }
-.optical-home .section-link { color: var(--accent); font-size: .9rem; text-decoration: underline; }
-.optical-home .publications ol.bibliography li > .row { align-items: center; grid-template-columns: minmax(12rem, .8fr) minmax(0, 1.6fr); }
-.optical-home .publications ol.bibliography li .preview { height: 11rem; object-fit: contain; background: white; }
-.optical-home .publications ol.bibliography li .title { font-size: clamp(1.45rem, 2.45vw, 2.05rem); line-height: 1.18; }
+.optical-home .section-heading h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+}
+.optical-home .section-link {
+  color: var(--accent);
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+.optical-home .publications ol.bibliography li > .row {
+  align-items: center;
+  grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1.6fr);
+}
+.optical-home .publications ol.bibliography li .preview {
+  height: 11rem;
+  object-fit: contain;
+  background: white;
+}
+.optical-home .publications ol.bibliography li .title {
+  font-size: clamp(1.45rem, 2.45vw, 2.05rem);
+  line-height: 1.18;
+}
 .optical-home .publications ol.bibliography li .author,
-.optical-home .publications ol.bibliography li .periodical { font-size: .875rem; line-height: 1.55; }
-.optical-home .publications ol.bibliography li .links .btn { font-size: .8rem; min-height: 40px; align-content: center; }
-.optical-home .research-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 0 clamp(2rem, 6vw, 6rem); }
-.optical-home .research-section .section-heading { grid-column: 1 / -1; }
-.optical-home .research-overview .research-intro { color: var(--ink); font: 400 clamp(1.7rem, 3.2vw, 2.6rem)/1.13 Baskerville, Georgia, serif; }
-.optical-home .research-directions { display: block; margin: 0; }
-.optical-home .research-directions li + li { border-top: 1px solid var(--rule); margin-top: 1.3rem; padding-top: 1.3rem; }
-.optical-home .research-directions h3 { font-size: 1.55rem; color: var(--ink); }
-.optical-home .research-directions p { margin: 0; }
-.optical-home .news .table td { font-size: .98rem; }
-.optical-home .news .table th { font-size: .84rem; }
+.optical-home .publications ol.bibliography li .periodical {
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.optical-home .publications ol.bibliography li .links .btn {
+  font-size: 0.8rem;
+  min-height: 40px;
+  align-content: center;
+}
+.optical-home .research-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 0 clamp(2rem, 6vw, 6rem);
+}
+.optical-home .research-section .section-heading {
+  grid-column: 1 / -1;
+}
+.optical-home .research-overview .research-intro {
+  color: var(--ink);
+  font:
+    400 clamp(1.7rem, 3.2vw, 2.6rem) / 1.13 Baskerville,
+    Georgia,
+    serif;
+}
+.optical-home .research-directions {
+  display: block;
+  margin: 0;
+}
+.optical-home .research-directions li + li {
+  border-top: 1px solid var(--rule);
+  margin-top: 1.3rem;
+  padding-top: 1.3rem;
+}
+.optical-home .research-directions h3 {
+  font-size: 1.55rem;
+  color: var(--ink);
+}
+.optical-home .research-directions p {
+  margin: 0;
+}
+.optical-home .news .table td {
+  font-size: 0.98rem;
+}
+.optical-home .news .table th {
+  font-size: 0.84rem;
+}
 @media (max-width: 640px) {
-  .optical-home .about-hero { min-height: 23rem; padding: 2rem 0; }
-  .optical-home .about-hero::before {
-    background: linear-gradient(0deg, rgba(17,29,37,.97), rgba(17,29,37,.77) 56%, rgba(17,29,37,.18)),
-                url("../img/site-background-mobile.webp") center 42% / cover;
+  .optical-home .about-hero {
+    min-height: 23rem;
+    padding: 2rem 0;
   }
-  .optical-home .bio-strip { align-items: start; flex-wrap: wrap; gap: 1rem; }
-  .optical-home .bio-strip figure { flex-basis: 4.75rem; }
-  .optical-home .bio-copy { flex: 1 1 15rem; }
-  .optical-home .section-heading { flex-wrap: wrap; gap: .5rem 1rem; }
-  .optical-home .section-link { padding: .4rem 0; }
-  .optical-home .publications ol.bibliography li > .row { grid-template-columns: minmax(0, 1fr); }
-  .optical-home .publications ol.bibliography li .abbr { max-width: 100% !important; }
-  .optical-home .research-section { display: block; }
-  .optical-home .research-directions { margin-top: 2rem; }
+  .optical-home .about-hero::before {
+    background:
+      linear-gradient(0deg, rgba(17, 29, 37, 0.97), rgba(17, 29, 37, 0.77) 56%, rgba(17, 29, 37, 0.18)),
+      url("../img/site-background-mobile.webp") center 42% / cover;
+  }
+  .optical-home .bio-strip {
+    display: flow-root;
+  }
+  .optical-home .bio-strip figure {
+    width: 4.75rem;
+    float: left;
+    margin: 0.25rem 1.1rem 0.4rem 0;
+  }
+  .optical-home .bio-copy .social {
+    clear: both;
+  }
+  .optical-home .section-heading {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+  .optical-home .section-link {
+    padding: 0.4rem 0;
+  }
+  .optical-home .publications ol.bibliography li > .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .optical-home .publications ol.bibliography li .abbr {
+    max-width: 100% !important;
+  }
+  .optical-home .research-section {
+    display: block;
+  }
+  .optical-home .research-directions {
+    margin-top: 2rem;
+  }
 }
 @media print {
-  .optical-home .about-hero::before { display: none; }
-  .optical-home .about-hero { min-height: auto; }
-  .optical-home .about-hero, .optical-home .about-hero h1, .optical-home .about-hero span, .optical-home .hero-links a { color: black; }
+  .optical-home .about-hero::before {
+    display: none;
+  }
+  .optical-home .about-hero {
+    min-height: auto;
+  }
+  .optical-home .about-hero,
+  .optical-home .about-hero h1,
+  .optical-home .about-hero span,
+  .optical-home .hero-links a {
+    color: black;
+  }
 }
