@@ -78,10 +78,20 @@ summary:focus-visible {
   opacity: 1;
   box-shadow: none;
   .navbar-brand {
-    @include pixel-type;
-    font-weight: 400 !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-text);
+    font-size: 19px;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em;
     line-height: 1;
     color: var(--global-text-color);
+  }
+  .brand-logo {
+    display: block;
+    width: 28px;
+    height: 28px;
   }
   .navbar-nav {
     gap: 24px;
@@ -251,9 +261,6 @@ summary:focus-visible {
     color: var(--global-text-color-light);
   }
 }
-.research-intro {
-  margin-bottom: 26px;
-}
 .research-directions {
   list-style: none;
   padding: 0;
@@ -274,7 +281,7 @@ summary:focus-visible {
     margin-bottom: 12px;
   }
 }
-.research-section > p:not(.research-intro) {
+.research-section > p {
   font-size: 13px;
 }
 .personal-note {

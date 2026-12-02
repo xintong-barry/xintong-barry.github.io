@@ -20,7 +20,7 @@ body:has(.optical-home)::before {
   --rule: #c9c9c9;
   --dots: repeating-linear-gradient(90deg, #b5b5b5 0 4px, transparent 4px 8px);
   // One landscape pixel is 5 CSS pixels on wide screens.
-  --scene-w: 750px;
+  --scene-w: 1440px; // 4 CSS pixels per landscape pixel (360 wide)
   color: var(--ink);
 }
 
@@ -67,7 +67,7 @@ body:has(.optical-home)::before {
   isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: calc(var(--scene-w) * 121 / 150);
+  min-height: calc(var(--scene-w) * 160 / 360);
   padding: 3rem 0 4rem;
   margin: 0;
 }
@@ -86,13 +86,13 @@ body:has(.optical-home)::before {
   image-rendering: pixelated;
 }
 .optical-home .hero-copy {
-  max-width: 36rem;
+  max-width: 42rem;
 }
-// Title pixels match landscape pixels: 22 font pixels per em.
+// Title pixels match landscape pixels: 27 font pixels per em.
 .optical-home .about-hero h1 {
   margin: 0 0 0.9rem;
   color: var(--ink);
-  font-size: calc(var(--scene-w) / 150 * 22);
+  font-size: calc(var(--scene-w) / 360 * 27);
   line-height: 1;
   // Flex, so a nickname that wraps on narrow screens starts flush left.
   display: flex;
@@ -139,15 +139,16 @@ body:has(.optical-home)::before {
 // ------------------------------------------------------------------ biography
 .optical-home .bio-strip {
   display: grid;
-  grid-template-columns: 192px minmax(0, 40rem);
+  grid-template-columns: 288px minmax(0, 40rem);
   gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: center;
   padding: 1rem 0 clamp(3.5rem, 7vw, 6rem);
 }
+// 96-pixel portrait at three screen pixels per pixel.
 .optical-home .portrait-pixel {
   display: block;
-  width: 192px;
-  height: 192px;
+  width: 288px;
+  height: 288px;
   image-rendering: pixelated;
 }
 .optical-home .bio-strip figure {
@@ -200,7 +201,7 @@ body:has(.optical-home)::before {
 .optical-home .section-heading h2 {
   margin: 0;
   color: var(--ink);
-  font-size: var(--pixel-3);
+  font-size: var(--pixel-2);
   line-height: 1;
 }
 .optical-home .section-link {
@@ -212,14 +213,30 @@ body:has(.optical-home)::before {
   text-decoration: underline;
   text-decoration-thickness: 2px;
 }
-.optical-home .section-subtitle,
-.optical-home .research-overview .research-intro {
-  margin: 0 0 2.5rem;
-  max-width: 24em;
+// Epigraph under each heading: gray italic quote, small-caps attribution.
+.optical-home .section-quote {
+  max-width: 40rem;
+  margin: 0 0 2.75rem;
+}
+.optical-home .section-quote blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--muted);
   @include italic-type(clamp(1.5rem, 2.5vw, 2rem));
   line-height: 1.15;
+  text-indent: -0.36em; // hang the opening quote mark in the margin
   text-wrap: balance;
+}
+.optical-home .section-quote figcaption {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  @include label-type;
+  font-weight: 400;
+}
+.optical-home .section-quote figcaption::before {
+  content: "— ";
 }
 
 // ------------------------------------------------------------------- research
@@ -231,7 +248,7 @@ body:has(.optical-home)::before {
 .optical-home .research-section .section-heading {
   grid-column: 1 / -1;
 }
-.optical-home .research-overview p:not(.research-intro) {
+.optical-home .research-overview p {
   margin: 0 0 1rem;
   max-width: 30rem;
   color: var(--ink-soft);
@@ -386,17 +403,21 @@ body:has(.optical-home)::before {
 }
 
 // ---------------------------------------------------------------- breakpoints
-@media (max-width: 1199.98px) {
+@media (max-width: 1299.98px) {
   .optical-home {
-    --scene-w: 600px; // 4 CSS pixels per landscape pixel
+    --scene-w: 1080px; // 3 CSS pixels per landscape pixel
   }
 }
 @media (max-width: 899.98px) {
   .optical-home {
-    --scene-w: 450px;
+    --scene-w: 720px;
   }
-  .optical-home .section-heading h2 {
-    font-size: var(--pixel-2);
+  .optical-home .bio-strip {
+    grid-template-columns: 192px minmax(0, 1fr);
+  }
+  .optical-home .portrait-pixel {
+    width: 192px;
+    height: 192px;
   }
   .optical-home .research-section {
     display: block;
@@ -406,39 +427,31 @@ body:has(.optical-home)::before {
   }
 }
 @media (max-width: 719.98px) {
-  // The scene sits on top; its misty left edge runs off screen.
+  // The trees fill the width on top; the snow clearing runs off screen.
   .optical-home {
-    --scene-w: 125vw;
+    --scene-w: calc(100vw * 360 / 154);
   }
   .optical-home .about-hero {
     display: block;
     min-height: 0;
-    padding: calc(var(--scene-w) * 121 / 150 * 0.86) 0 2.5rem;
+    padding: calc(var(--scene-w) * 160 / 360 * 0.84) 0 2.5rem;
   }
   .optical-home .hero-copy {
     max-width: none;
   }
   // The scene is no longer a whole number of screen pixels per pixel here,
-  // so keep the name on the 22px grid instead.
+  // so keep the name on the 27px font grid instead.
   .optical-home .about-hero h1 {
-    font-size: var(--pixel-3);
+    font-size: var(--pixel-2);
   }
 
   .optical-home .bio-strip {
-    grid-template-columns: 96px minmax(0, 1fr);
-    align-items: start;
-    gap: 1.25rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
     padding-top: 0;
-  }
-  .optical-home .portrait-pixel {
-    width: 96px;
-    height: 96px;
   }
   .optical-home .bio-copy p {
     font-size: 1.0625rem;
-  }
-  .optical-home .bio-copy .social {
-    margin-left: calc(-96px - 1.25rem);
   }
   .optical-home .section-heading {
     flex-wrap: wrap;

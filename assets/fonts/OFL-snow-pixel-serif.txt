@@ -1,9 +1,9 @@
 Snow Pixel Serif
-Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
+Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair)
 
 Snow Pixel Serif (assets/fonts/snow-pixel-serif-regular.woff) is a Modified
-Version of Instrument Serif: each glyph was redrawn on a 22-pixel em grid by
-bin/pixel_font.py. It does not use the Reserved Font Name of the original and
+Version of Playfair Display ExtraBold: each glyph was redrawn on a 27-pixel
+em grid by bin/pixel_font.py. It does not use the Reserved Font Name of the original and
 is distributed under the same license, reproduced below.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

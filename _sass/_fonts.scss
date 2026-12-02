@@ -1,7 +1,7 @@
 // Self-hosted type, all under the SIL Open Font License.
-// Titles: Snow Pixel Serif (bin/pixel_font.py), Instrument Serif redrawn on a
-// 22-pixel em. Set it at multiples of 22px so every font pixel lands on whole
-// screen pixels. Subtitles: Instrument Serif italic. Text: Newsreader.
+// Titles: Snow Pixel Serif (bin/pixel_font.py), Playfair Display ExtraBold
+// redrawn on a 27-pixel em. Set it at multiples of 27px so every font pixel
+// lands on whole screen pixels. Subtitles: Instrument Serif italic. Text: Newsreader.
 // Instrument Serif and Newsreader are latin subsets from Google Fonts.
 @font-face {
   font-family: "Snow Pixel Serif";
@@ -36,11 +36,10 @@
   --font-pixel: "Snow Pixel Serif", "Newsreader", Georgia, serif;
   --font-italic: "Instrument Serif", "Newsreader", Georgia, serif;
   --font-text: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
-  --pixel-1: 22px;
-  --pixel-2: 44px;
-  --pixel-3: 66px;
-  --pixel-4: 88px;
-  --pixel-5: 110px;
+  --pixel-1: 27px;
+  --pixel-2: 54px;
+  --pixel-3: 81px;
+  --pixel-4: 108px;
 }
 
 // Small uppercase labels: navigation, buttons, dates, footer.

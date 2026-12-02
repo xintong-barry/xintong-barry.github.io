@@ -60,9 +60,7 @@ layout: default
           <h2 id="publications-title">Selected publications</h2>
           <a class="section-link" href="{{ '/publications/' | relative_url }}">All publications</a>
         </div>
-        {% if page.selected_papers_note %}
-          <p class="section-subtitle">{{ page.selected_papers_note }}</p>
-        {% endif %}
+        {% include section-quote.liquid quote=page.quotes.publications %}
         {% include selected_papers.liquid %}
       </section>
     {% endif %}
@@ -73,9 +71,7 @@ layout: default
           <h2 id="news-title">Latest</h2>
           <a class="section-link" href="{{ '/news/' | relative_url }}">All news</a>
         </div>
-        {% if page.announcements.note %}
-          <p class="section-subtitle">{{ page.announcements.note }}</p>
-        {% endif %}
+        {% include section-quote.liquid quote=page.quotes.news %}
         {% include news.liquid limit=true %}
       </section>
     {% endif %}
@@ -94,9 +90,7 @@ layout: default
         <div class="section-heading">
           <h2 id="beyond-title">Beyond the lab</h2>
         </div>
-        {% if page.personal_note_subtitle %}
-          <p class="section-subtitle">{{ page.personal_note_subtitle }}</p>
-        {% endif %}
+        {% include section-quote.liquid quote=page.quotes.beyond %}
         <div class="personal-note">{{ page.personal_note | markdownify }}</div>
       </section>
     {% endif %}

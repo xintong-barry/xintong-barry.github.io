@@ -4,7 +4,20 @@ title: About
 permalink: /
 subtitle: Optical imaging & computation
 role: Image Scientist at Apple
-personal_note_subtitle: Art, music, photography and the outdoors.
+# Section epigraphs, shown in gray italics under each heading.
+quotes:
+  research:
+    text: What I cannot create, I do not understand.
+    author: Richard Feynman
+  publications:
+    text: If I have seen further, it is by standing on the shoulders of giants.
+    author: Isaac Newton
+  news:
+    text: One never notices what has been done; one can only see what remains to be done.
+    author: Marie Curie
+  beyond:
+    text: The most beautiful thing we can experience is the mysterious. It is the source of all true art and science.
+    author: Albert Einstein
 personal_note: >-
   In my free time, I love diving into visual art and vibing to some indie tunes—preferably with a good cup of coffee. As of 07/2025, my favorite artist is <a href="https://www.sugimotohiroshi.com/">Hiroshi Sugimoto</a>. I am also a fan of photography (<a href="https://xintong.myportfolio.com/">my portfolio</a>) as well as a collector of <a href="https://npshistory.com/brochures/">NPS brochures</a> and <a href="https://www.reddit.com/r/Trophies/">the almighty Platinum</a>. Add in some rookie-level hiking and skiing, and that’s my side hustle from research life.
 introduction: >-
@@ -17,14 +30,12 @@ profile:
   image_circular: false
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
-selected_papers_note: Figures redrawn in pixels. Select one to see the original.
 social: true # includes social icons at the bottom of the page
 
 announcements:
   enabled: true # includes a list of news items
   scrollable: false
   limit: 5 # leave blank to include all the news in the `_news` folder
-  note: Press coverage and announcements.
 
 latest_posts:
   enabled: false
@@ -33,7 +44,7 @@ latest_posts:
 ---
 
 <div class="research-overview">
-<p class="research-intro">Advancing how we see, from deep tissue to individual photons.</p>
+{% include section-quote.liquid quote=page.quotes.research %}
 <p class="research-context">My research spans three complementary directions in optical imaging.</p>
 <p class="research-goal">My long-term goal is to integrate frontier imaging modalities to explore and push their clinical translation.</p>
 </div>

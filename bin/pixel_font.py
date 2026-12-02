@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""Build "Snow Pixel Serif", the pixel serif used for homepage titles.
+"""Build "Snow Pixel Serif", the heavy pixel serif used for titles.
 
-Each glyph of Instrument Serif (SIL Open Font License 1.1) is rasterised onto
-a coarse grid and traced back into square-cornered outlines, giving a
-condensed pixel serif. Under the OFL the result is a derivative font: it
-carries a new name and stays under the same license
-(assets/fonts/OFL-snow-pixel-serif.txt). The site ships the roman only;
-pass --italic to also build an italic from Instrument Serif Italic.
+Each glyph of Playfair Display ExtraBold (SIL Open Font License 1.1) is
+rasterised onto a 27-pixel em and traced back into square-cornered outlines,
+giving a high-contrast bold pixel serif. Under the OFL the result is a
+derivative font: it carries a new name and stays under the same license
+(assets/fonts/OFL-snow-pixel-serif.txt).
 
     npm install --prefix /tmp/pixel-font opentype.js@1.3.4
     NODE_PATH=/tmp/pixel-font/node_modules python3 bin/pixel_font.py
 
-Needs Pillow (with FreeType), NumPy, Node and opentype.js. The Instrument
-Serif TTFs are downloaded from Google Fonts unless --src points at a folder
-that already holds them.
+Needs Pillow (with FreeType), NumPy, Node and opentype.js. The source TTF is
+downloaded from Google Fonts unless --src points at a folder that already
+holds it.
 """
 
 import argparse
@@ -30,23 +29,17 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "assets/fonts"
-SOURCES = {
-    "regular": (
-        "InstrumentSerif-Regular.ttf",
-        "https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-2zI.ttf",
-    ),
-    "italic": (
-        "InstrumentSerif-Italic.ttf",
-        "https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zATiw.ttf",
-    ),
-}
+SOURCE = (
+    "PlayfairDisplay-800.ttf",
+    "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKfFukDQ.ttf",
+)
 FAMILY = "Snow Pixel Serif"
-GRID = 22  # pixels per em
+GRID = 27  # pixels per em: capitals come out 19 pixels tall
 UNIT = 64  # font units per pixel
 SUPERSAMPLE = 8
-THRESHOLD = 0.35  # coverage needed to light a pixel
-STROKE = 1  # supersampled pixels of extra weight, so hairline serifs survive the grid
-TRACKING = 1  # extra pixel between letters, so neighbours never fuse
+THRESHOLD = 0.4  # coverage needed to light a pixel
+STROKE = 0  # supersampled pixels of extra weight; ExtraBold needs none
+TRACKING = 0  # extra pixels between letters
 CHARS = [chr(c) for c in range(0x20, 0x7F)] + [chr(c) for c in range(0xA0, 0x100)] + list("‘’“”–—…•€™")
 
 
@@ -142,13 +135,13 @@ const font = new opentype.Font({
   unitsPerEm: spec.unitsPerEm,
   ascender: spec.ascender,
   descender: spec.descender,
-  designer: 'Derived from Instrument Serif by The Instrument Serif Project Authors',
-  copyright: 'Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)',
+  designer: 'Derived from Playfair Display by The Playfair Display Project Authors',
+  copyright: 'Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair)',
   license: 'This Font Software is licensed under the SIL Open Font License, Version 1.1.',
   licenseURL: 'https://openfontlicense.org',
   version: '1.000',
   weightClass: 400,
-  fsSelection: style === 'Italic' ? 0x01 : 0x40,
+  fsSelection: 0x40,
   glyphs,
 });
 fs.writeFileSync(output, Buffer.from(font.toArrayBuffer()));
@@ -181,27 +174,24 @@ def to_woff(otf_bytes):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--src", type=Path, help="folder holding the Instrument Serif TTFs")
-    parser.add_argument("--italic", action="store_true", help="also build the italic")
+    parser.add_argument("--src", type=Path, help="folder holding the Playfair Display TTF")
     args = parser.parse_args()
-    styles = ["regular", "italic"] if args.italic else ["regular"]
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         src = args.src or tmp
         script = tmp / "build.js"
         script.write_text(BUILD_JS)
-        for style in styles:
-            filename, url = SOURCES[style]
-            ttf = src / filename
-            if not ttf.exists():
-                urllib.request.urlretrieve(url, ttf)
-            spec = tmp / f"{style}.json"
-            spec.write_text(json.dumps(glyph_table(ttf)))
-            otf = tmp / f"{style}.otf"
-            subprocess.run(["node", str(script), str(spec), str(otf), FAMILY, style.title()], check=True)
-            out = FONTS / f"snow-pixel-serif-{style}.woff"
-            out.write_bytes(to_woff(otf.read_bytes()))
-            print("Wrote", out.relative_to(ROOT), out.stat().st_size, "bytes")
+        filename, url = SOURCE
+        ttf = src / filename
+        if not ttf.exists():
+            urllib.request.urlretrieve(url, ttf)
+        spec = tmp / "regular.json"
+        spec.write_text(json.dumps(glyph_table(ttf)))
+        otf = tmp / "regular.otf"
+        subprocess.run(["node", str(script), str(spec), str(otf), FAMILY, "Regular"], check=True)
+        out = FONTS / "snow-pixel-serif-regular.woff"
+        out.write_bytes(to_woff(otf.read_bytes()))
+        print("Wrote", out.relative_to(ROOT), out.stat().st_size, "bytes")
 
 
 if __name__ == "__main__":
