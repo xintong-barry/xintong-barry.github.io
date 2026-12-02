@@ -71,17 +71,23 @@ body:has(.optical-home)::before {
   padding: 3rem 0 4rem;
   margin: 0;
 }
+// Placed from the start of the text column, so the trees keep the same
+// distance from the title at every screen width.
+// Cropped just short of the window's right edge (where the scene has
+// already faded out), so it never causes sideways scrolling.
 .optical-home .hero-scene {
   position: absolute;
   z-index: -1;
   top: 0;
-  right: calc(50% - 50vw);
-  width: var(--scene-w);
+  left: calc(var(--scene-w) / 360 * -50); // 50 landscape pixels
+  width: min(var(--scene-w), calc(50vw + 50% + var(--scene-w) / 360 * 50 - 20px));
+  overflow: hidden;
   pointer-events: none;
 }
 .optical-home .hero-scene img {
   display: block;
-  width: 100%;
+  width: var(--scene-w);
+  max-width: none;
   height: auto;
   image-rendering: pixelated;
 }
@@ -230,10 +236,14 @@ body:has(.optical-home)::before {
   text-wrap: balance;
 }
 .optical-home .section-quote figcaption {
-  margin-top: 0.8rem;
+  margin-top: 0.75rem;
   color: var(--muted);
-  @include label-type;
-  font-weight: 400;
+  font-family: var(--font-text);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.optical-home .section-quote cite {
+  font-style: italic;
 }
 .optical-home .section-quote figcaption::before {
   content: "— ";
@@ -267,10 +277,10 @@ body:has(.optical-home)::before {
   padding-top: 1.6rem;
 }
 .optical-home .research-directions h3 {
-  margin: 0 0 0.5rem;
-  color: var(--ink);
-  @include pixel-type;
-  line-height: 1.2;
+  margin: 0 0 0.6rem;
+  color: var(--muted);
+  @include italic-type(clamp(1.75rem, 2.6vw, 2.25rem));
+  line-height: 1.05;
 }
 .optical-home .research-directions p {
   margin: 0;
@@ -430,6 +440,12 @@ body:has(.optical-home)::before {
   // The trees fill the width on top; the snow clearing runs off screen.
   .optical-home {
     --scene-w: calc(100vw * 360 / 154);
+  }
+  .optical-home .hero-scene {
+    left: auto;
+    right: calc(50% - 50vw);
+    width: var(--scene-w);
+    overflow: visible;
   }
   .optical-home .about-hero {
     display: block;

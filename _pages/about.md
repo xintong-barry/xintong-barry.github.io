@@ -7,17 +7,21 @@ role: Image Scientist at Apple
 # Section epigraphs, shown in gray italics under each heading.
 quotes:
   research:
-    text: What I cannot create, I do not understand.
-    author: Richard Feynman
+    text: "To follow knowledge like a sinking star, beyond the utmost bound of human thought."
+    author: Alfred, Lord Tennyson
+    source: Ulysses
   publications:
-    text: If I have seen further, it is by standing on the shoulders of giants.
-    author: Isaac Newton
+    text: "Reading maketh a full man; conference a ready man; and writing an exact man."
+    author: Francis Bacon
+    source: Of Studies
   news:
-    text: One never notices what has been done; one can only see what remains to be done.
-    author: Marie Curie
+    text: "What’s past is prologue."
+    author: William Shakespeare
+    source: The Tempest
   beyond:
-    text: The most beautiful thing we can experience is the mysterious. It is the source of all true art and science.
-    author: Albert Einstein
+    text: "I am large, I contain multitudes."
+    author: Walt Whitman
+    source: Song of Myself
 personal_note: >-
   In my free time, I love diving into visual art and vibing to some indie tunes—preferably with a good cup of coffee. As of 07/2025, my favorite artist is <a href="https://www.sugimotohiroshi.com/">Hiroshi Sugimoto</a>. I am also a fan of photography (<a href="https://xintong.myportfolio.com/">my portfolio</a>) as well as a collector of <a href="https://npshistory.com/brochures/">NPS brochures</a> and <a href="https://www.reddit.com/r/Trophies/">the almighty Platinum</a>. Add in some rookie-level hiking and skiing, and that’s my side hustle from research life.
 introduction: >-

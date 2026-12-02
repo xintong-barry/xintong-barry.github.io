@@ -1,6 +1,11 @@
 {% if include.quote %}
   <figure class="section-quote">
     <blockquote>“{{ include.quote.text }}”</blockquote>
-    <figcaption>{{ include.quote.author }}</figcaption>
+    <figcaption>
+      {{- include.quote.author -}}
+      {%- if include.quote.source -%}
+        , <cite>{{ include.quote.source }}</cite>
+      {%- endif -%}
+    </figcaption>
   </figure>
 {% endif %}

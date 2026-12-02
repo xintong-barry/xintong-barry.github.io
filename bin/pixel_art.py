@@ -68,7 +68,7 @@ def _clear_trees(c, k=15, scale=3):
     return np.asarray(closed).astype(float)
 
 
-def hero(width=360, height=160, crop_bottom=0.6, split=(0.425, 0.465), calm=0.14, fades=(0.12, 0.12, 0.3)):
+def hero(width=360, height=160, crop_bottom=0.6, split=(0.425, 0.465), calm=0.14, fades=(0.12, 0.12, 0.3, 0.18)):
     """A wide winter scene: the trees on the right, open snow on the left for the title.
 
     The photo's left-hand trees are lifted out and that snow is stretched
@@ -101,9 +101,9 @@ def hero(width=360, height=160, crop_bottom=0.6, split=(0.425, 0.465), calm=0.14
     # Soften the shadows in the clearing where the text sits.
     clearing = np.clip((left_cols / width + 0.03 - u) / 0.18, 0, 1)
     t = 1 - (1 - t) * (1 - (1 - calm) * clearing)
-    # Fade toward snow at the left, top and bottom edges.
-    fl, ft, fb = fades
-    keep = np.clip(u / fl, 0, 1) * np.clip(v / ft, 0, 1) ** 0.6 * np.clip((1 - v) / fb, 0, 1)
+    # Fade toward snow at every edge, so the scene never shows a border.
+    fl, ft, fb, fr = fades
+    keep = np.clip(u / fl, 0, 1) * np.clip(v / ft, 0, 1) ** 0.6 * np.clip((1 - v) / fb, 0, 1) * np.clip((1 - u) / fr, 0, 1)
     keep = keep * keep * (3 - 2 * keep)
     t = 1 - (1 - t) * keep
 
