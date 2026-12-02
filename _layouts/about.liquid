@@ -35,6 +35,13 @@ layout: default
     </div>
   </div>
   <article>
+    <section class="home-section research-section" aria-labelledby="research-title">
+      <div class="section-heading">
+        <h2 id="research-title">Research</h2>
+      </div>
+      {{ content }}
+    </section>
+
     {% if page.selected_papers %}
       <section class="home-section selected-section" aria-labelledby="publications-title">
         <div class="section-heading">
@@ -44,12 +51,6 @@ layout: default
         {% include selected_papers.liquid %}
       </section>
     {% endif %}
-    <section class="home-section research-section" aria-labelledby="research-title">
-      <div class="section-heading">
-        <h2 id="research-title">Research</h2>
-      </div>
-      {{ content }}
-    </section>
 
     {% if page.announcements and page.announcements.enabled %}
       <section class="home-section news-section" aria-labelledby="news-title">
