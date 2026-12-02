@@ -3,11 +3,15 @@ layout: default
 ---
 <div class="post about-page optical-home">
   <section class="about-hero" aria-labelledby="about-title">
+    <div class="hero-scene" aria-hidden="true">
+      <img src="{{ '/assets/img/home-pixels/winter.png' | relative_url }}" width="150" height="121" alt="">
+    </div>
     <div class="hero-copy">
       <h1 id="about-title">
-        {{ site.first_name }}
-        {{ site.last_name }}
-        <span class="name-nickname">(Barry)</span>
+        <span class="name-full">
+          {{- site.first_name }}
+          {{ site.last_name -}}</span
+        ><span class="name-nickname">(Barry)</span>
       </h1>
       <p class="hero-discipline">{{ page.subtitle }}</p>
       <p class="hero-role">{{ page.role }}</p>
@@ -19,7 +23,15 @@ layout: default
   </section>
 
   <div class="bio-strip">
-    {% if page.profile.image %}
+    {% if page.profile.pixel_image %}
+      <img
+        class="portrait-pixel"
+        src="{{ page.profile.pixel_image | prepend: '/assets/img/' | relative_url }}"
+        width="96"
+        height="96"
+        alt="Portrait of {{ site.first_name }} {{ site.last_name }}"
+      >
+    {% elsif page.profile.image %}
       {% assign portrait = page.profile.image | prepend: 'assets/img/' %}
       {% assign portrait_alt = site.first_name | append: ' ' | append: site.last_name %}
       {% include figure.liquid path=portrait class="portrait-image" sizes="120px" alt=portrait_alt %}
@@ -48,6 +60,9 @@ layout: default
           <h2 id="publications-title">Selected publications</h2>
           <a class="section-link" href="{{ '/publications/' | relative_url }}">All publications</a>
         </div>
+        {% if page.selected_papers_note %}
+          <p class="section-subtitle">{{ page.selected_papers_note }}</p>
+        {% endif %}
         {% include selected_papers.liquid %}
       </section>
     {% endif %}
@@ -55,8 +70,12 @@ layout: default
     {% if page.announcements and page.announcements.enabled %}
       <section class="home-section news-section" aria-labelledby="news-title">
         <div class="section-heading">
-          <h2 id="news-title"><a href="{{ '/news/' | relative_url }}">Latest</a></h2>
+          <h2 id="news-title">Latest</h2>
+          <a class="section-link" href="{{ '/news/' | relative_url }}">All news</a>
         </div>
+        {% if page.announcements.note %}
+          <p class="section-subtitle">{{ page.announcements.note }}</p>
+        {% endif %}
         {% include news.liquid limit=true %}
       </section>
     {% endif %}
@@ -75,6 +94,9 @@ layout: default
         <div class="section-heading">
           <h2 id="beyond-title">Beyond the lab</h2>
         </div>
+        {% if page.personal_note_subtitle %}
+          <p class="section-subtitle">{{ page.personal_note_subtitle }}</p>
+        {% endif %}
         <div class="personal-note">{{ page.personal_note | markdownify }}</div>
       </section>
     {% endif %}

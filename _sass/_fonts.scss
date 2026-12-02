@@ -1,0 +1,69 @@
+// Self-hosted type, all under the SIL Open Font License.
+// Titles: Snow Pixel Serif (bin/pixel_font.py), Instrument Serif redrawn on a
+// 22-pixel em. Set it at multiples of 22px so every font pixel lands on whole
+// screen pixels. Subtitles: Instrument Serif italic. Text: Newsreader.
+// Instrument Serif and Newsreader are latin subsets from Google Fonts.
+@font-face {
+  font-family: "Snow Pixel Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/snow-pixel-serif-regular.woff") format("woff");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/instrument-serif-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/newsreader-roman.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/newsreader-italic.woff2") format("woff2");
+}
+
+:root {
+  --font-pixel: "Snow Pixel Serif", "Newsreader", Georgia, serif;
+  --font-italic: "Instrument Serif", "Newsreader", Georgia, serif;
+  --font-text: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --pixel-1: 22px;
+  --pixel-2: 44px;
+  --pixel-3: 66px;
+  --pixel-4: 88px;
+  --pixel-5: 110px;
+}
+
+// Small uppercase labels: navigation, buttons, dates, footer.
+@mixin label-type {
+  font-family: var(--font-text);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+@mixin pixel-type($size: var(--pixel-1)) {
+  font-family: var(--font-pixel);
+  font-size: $size;
+  font-style: normal;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+// Gray italic subtitles.
+@mixin italic-type($size) {
+  font-family: var(--font-italic);
+  font-size: $size;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
