@@ -147,11 +147,18 @@ ninja.data = [{
           section: "Projects",handler: () => {
               window.location.href = "/projects/9_project/";
             },},{
-        id: 'social-instagram',
-        title: 'Instagram',
+        id: 'social-email',
+        title: 'email',
         section: 'Socials',
         handler: () => {
-          window.open("https://instagram.com/barry_xtong", "_blank");
+          window.open("mailto:%78%69%6E%74%6F%6E%67.%62%61%72%72%79@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=d8NE864AAAAJ", "_blank");
         },
       },{
         id: 'social-linkedin',
@@ -175,10 +182,10 @@ ninja.data = [{
           window.open("https://www.researchgate.net/profile/Xin-Tong-99/", "_blank");
         },
       },{
-        id: 'social-scholar',
-        title: 'Google Scholar',
+        id: 'social-instagram',
+        title: 'Instagram',
         section: 'Socials',
         handler: () => {
-          window.open("https://scholar.google.com/citations?user=d8NE864AAAAJ", "_blank");
+          window.open("https://instagram.com/barry_xtong", "_blank");
         },
       },];
