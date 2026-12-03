@@ -3,13 +3,13 @@
 
 Adobe Portfolio (https://xintong.myportfolio.com/) stays the place where
 photos are uploaded, ordered and given covers; this site only links to the
-images on Adobe's CDN. Run this after changing anything there:
+images on Adobe's CDN. Run this after changing anything there, then commit
+_data/photos.json and push; the push redeploys the site:
 
     python3 bin/sync_photos.py
 
-The "Sync photos" GitHub Action (.github/workflows/sync-photos.yml) runs it
-every Monday and can be started by hand from the Actions tab; it commits the
-result and redeploys the site.
+Run it from your own computer or a Claude Code session, not from GitHub
+Actions: Adobe Portfolio answers GitHub's servers with 403 Forbidden.
 
 Site-only tweaks (a different cover, a corrected title, hiding a series) go
 in _data/photo_overrides.yml, which this script never touches.

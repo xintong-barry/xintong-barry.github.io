@@ -14,7 +14,8 @@
 #   description: A sentence or two shown under the series title.
 #   hidden: true                  # leave the series off this site
 #
-# Saving this file is enough: the site rebuilds without a new sync.
+# Committing this file is enough (the GitHub web editor works too): the site
+# rebuilds without a new sync.
 
 landscapes:
   title: Landscapes # "LAndscapes" on Adobe
