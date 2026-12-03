@@ -1,0 +1,51 @@
+name: Sync photos
+
+# Copies the photo series from Adobe Portfolio into _data/photos.json
+# (bin/sync_photos.py) and redeploys the site when anything changed.
+# Runs every Monday; to sync right after editing on Adobe, open the Actions
+# tab, pick "Sync photos" and press "Run workflow".
+
+on:
+  schedule:
+    - cron: "17 9 * * 1" # Mondays 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit _data/photos.json
+  actions: write # start the "Deploy site" workflow
+
+concurrency:
+  group: sync-photos
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Read Adobe Portfolio
+        run: python3 bin/sync_photos.py
+      - name: Commit and redeploy if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if git diff --quiet -- _data/photos.json; then
+            echo "Photos are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/photos.json
+          git commit -m "Sync photos from Adobe Portfolio"
+          git push
+          # A push made with GITHUB_TOKEN does not start other workflows, so
+          # start the deploy explicitly (only for the published branch).
+          if [ "$GITHUB_REF_NAME" = "$DEFAULT_BRANCH" ]; then
+            gh workflow run deploy.yml --ref "$GITHUB_REF_NAME"
+          fi

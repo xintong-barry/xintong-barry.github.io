@@ -1,0 +1,289 @@
+// Photos: the series index (_layouts/photos.liquid) and one page per series
+// (_layouts/photo-series.liquid). Same paper, type and dotted rules as the
+// homepage; the photographs keep their colour.
+.photos-page {
+  --ink: #1c1c1c;
+  --ink-soft: #3a3a3a;
+  --muted: #636363;
+  --dots: repeating-linear-gradient(90deg, #b5b5b5 0 4px, transparent 4px 8px);
+  --placeholder: #dedede;
+  --row-h: 280px; // target height of a row of photos on a series page
+  color: var(--ink);
+}
+// Plain paper behind photographs: no snow photograph under the page, as on
+// the homepage (see body::before in _editorial.scss).
+body:has(.photos-page)::before {
+  display: none;
+}
+.photos-page a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.photos-meta {
+  @include label-type;
+  color: var(--muted);
+}
+
+// ----------------------------------------------------------------------- hero
+.photos-hero {
+  padding: 1.5rem 0 0;
+  margin: 0 0 clamp(3.5rem, 7vw, 5.5rem);
+}
+.photos-hero h1 {
+  margin: 0 0 0.9rem;
+  color: var(--ink);
+  font-size: var(--pixel-3);
+  line-height: 1;
+}
+.photos-sub {
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+  @include italic-type(clamp(1.75rem, 3vw, 2.5rem));
+  line-height: 1.1;
+}
+.photos-lede {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.photos-hero .section-quote {
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+}
+
+// -------------------------------------------------------------------- index
+.photos-year {
+  margin: 0 0 clamp(4rem, 8vw, 6rem);
+}
+.photos-year-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  background: var(--dots) top left / 100% 2px no-repeat;
+  padding-top: 1.75rem;
+  margin-bottom: 2rem;
+}
+.photos-year-head h2 {
+  margin: 0;
+  font-size: var(--pixel-2);
+  line-height: 1;
+}
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem 2.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.photos-card {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+.photos-card:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+.photos-cover {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--placeholder);
+}
+.photos-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.photos-card:hover .photos-cover img {
+  transform: scale(1.025);
+}
+.photos-page .photos-card-title {
+  margin: 1rem 0 0.35rem;
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 160ms ease;
+}
+.photos-card:hover .photos-card-title {
+  text-decoration-color: #a3a3a3;
+}
+
+// --------------------------------------------------------------- series page
+.photos-back {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 2.25rem;
+  padding: 0.55rem 0 0.35rem;
+  border-bottom: 2px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  @include label-type;
+}
+.photos-back:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+.photos-back::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 10px;
+  margin-right: 0.55em;
+  background: currentColor;
+  -webkit-mask: url($arrow) center / contain no-repeat;
+  mask: url($arrow) center / contain no-repeat;
+  transform: scaleX(-1);
+  transition: transform 160ms ease;
+}
+.photos-back:hover::before {
+  transform: scaleX(-1) translateX(3px);
+}
+
+// Justified rows: every photo keeps its proportions and each row fills the
+// width. A photo's share of a row is its aspect ratio (--w / --h, set inline).
+.photo-rows {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+.photo-rows::after {
+  content: "";
+  flex-grow: 1000000000; // the last row keeps its natural height
+}
+.photo-rows a {
+  --ratio: calc(var(--w) / var(--h));
+  display: block;
+  flex: calc(var(--ratio) * 100) 1 calc(var(--ratio) * var(--row-h));
+  aspect-ratio: var(--w) / var(--h);
+  overflow: hidden;
+  background: var(--placeholder);
+  cursor: zoom-in;
+}
+.photo-rows img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 160ms ease;
+}
+.photo-rows a:hover img {
+  opacity: 0.92;
+}
+
+.photos-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin: clamp(4rem, 8vw, 6rem) 0 0;
+  padding-top: 1.75rem;
+  background: var(--dots) top left / 100% 2px no-repeat;
+}
+.photos-pager a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.photos-pager a:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+.photos-pager .photos-pager-next {
+  grid-column: 2;
+  align-items: flex-end;
+  text-align: right;
+}
+.photos-pager-title {
+  color: var(--ink-soft);
+  @include italic-type(clamp(1.5rem, 2.5vw, 2rem));
+  line-height: 1.15;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 160ms ease;
+}
+.photos-pager a:hover .photos-pager-title {
+  text-decoration-color: #a3a3a3;
+}
+
+// ------------------------------------------------------------------ viewer
+// PhotoSwipe on the paper colour. ":root" outranks photoswipe.css, which loads
+// later; purgecss.config.js keeps these selectors.
+:root .pswp {
+  --pswp-bg: #ececec;
+  --pswp-placeholder-bg: #dedede;
+  --pswp-icon-color: #1c1c1c;
+  --pswp-icon-color-secondary: #ececec;
+  --pswp-icon-stroke-color: #ececec;
+  --pswp-icon-stroke-width: 2px;
+  --pswp-error-text-color: #1c1c1c;
+}
+:root .pswp__counter {
+  color: #636363;
+  font-family: var(--font-text);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-shadow: none;
+  opacity: 1;
+}
+:root .pswp__button {
+  opacity: 0.7;
+}
+:root .pswp__button:hover {
+  opacity: 1;
+}
+
+// ---------------------------------------------------------------- responsive
+@media (max-width: 1119.98px) {
+  .photos-grid {
+    gap: 2.5rem 1.5rem;
+  }
+}
+@media (max-width: 719.98px) {
+  .photos-page {
+    --row-h: 200px;
+  }
+  .photos-hero h1 {
+    font-size: var(--pixel-2);
+  }
+  .photos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1rem;
+  }
+  .photos-page .photos-card-title {
+    margin-top: 0.7rem;
+    font-size: 1rem;
+  }
+  .photo-rows {
+    gap: 8px;
+  }
+  .photos-pager {
+    gap: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photos-cover img,
+  .photos-back::before {
+    transition: none;
+  }
+  .photos-card:hover .photos-cover img {
+    transform: none;
+  }
+}

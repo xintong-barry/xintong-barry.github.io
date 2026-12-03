@@ -222,11 +222,11 @@ body:has(.optical-home)::before {
   text-decoration-thickness: 2px;
 }
 // Epigraph under each heading: gray italic quote, small-caps attribution.
-.optical-home .section-quote {
+:is(.optical-home, .photos-page) .section-quote {
   max-width: 40rem;
   margin: 0 0 2.75rem;
 }
-.optical-home .section-quote blockquote {
+:is(.optical-home, .photos-page) .section-quote blockquote {
   margin: 0;
   padding: 0;
   border: 0;
@@ -237,17 +237,17 @@ body:has(.optical-home)::before {
   text-indent: -0.36em; // hang the opening quote mark in the margin
   text-wrap: balance;
 }
-.optical-home .section-quote figcaption {
+:is(.optical-home, .photos-page) .section-quote figcaption {
   margin-top: 0.75rem;
   color: var(--muted);
   font-family: var(--font-text);
   font-size: 0.9375rem;
   line-height: 1.4;
 }
-.optical-home .section-quote cite {
+:is(.optical-home, .photos-page) .section-quote cite {
   font-style: italic;
 }
-.optical-home .section-quote figcaption::before {
+:is(.optical-home, .photos-page) .section-quote figcaption::before {
   content: "— ";
 }
 

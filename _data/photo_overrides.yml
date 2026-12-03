@@ -1,0 +1,20 @@
+# Site-only tweaks for the Photos pages (/photos/).
+#
+# The photos, their order, the series titles, years and covers all come from
+# Adobe Portfolio (https://xintong.myportfolio.com/). bin/sync_photos.py copies
+# them into _data/photos.json, which you should not edit by hand.
+#
+# To change something on this site only, add the series here under its slug,
+# the last part of its Adobe address (xintong.myportfolio.com/<slug>). Any of:
+#
+#   title: Landscapes             # show this title instead of Adobe's
+#   cover: 12                     # use photo 12 of the series as its cover (1 = first)
+#   cover_position: 50% 30%       # which part of that photo to keep in the 4:3 cover
+#                                 #   (left-right % then top-bottom %, default 50% 50%)
+#   description: A sentence or two shown under the series title.
+#   hidden: true                  # leave the series off this site
+#
+# Saving this file is enough: the site rebuilds without a new sync.
+
+landscapes:
+  title: Landscapes # "LAndscapes" on Adobe
