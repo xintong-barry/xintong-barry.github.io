@@ -39,10 +39,10 @@ ninja.data = [{
           },
         },{id: "nav-photos",
           title: "Photos",
-          description: "Selected photos, shot by Fujifilm X-T3 / GFX100 II, Hasselblad X2D 100C, or DJI mini 3 pro.",
+          description: "Photographs by Xin Tong.",
           section: "Navigation",
           handler: () => {
-            window.location.href = "/https:/xintong.myportfolio.com/";
+            window.location.href = "/photos/";
           },
         },{id: "post-google-gemini-updates-flash-1-5-gemma-2-and-project-astra",
         
