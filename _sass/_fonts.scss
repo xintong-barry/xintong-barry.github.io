@@ -17,6 +17,14 @@
   font-display: swap;
   src: url("../fonts/instrument-serif-italic.woff2") format("woff2");
 }
+// Newsreader Italic SemiBold at its display optical size: bold italic headings.
+@font-face {
+  font-family: "Newsreader Display";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/newsreader-display-italic-600.woff2") format("woff2");
+}
 @font-face {
   font-family: "Newsreader";
   font-style: normal;
@@ -35,6 +43,7 @@
 :root {
   --font-pixel: "Snow Pixel Serif", "Newsreader", Georgia, serif;
   --font-italic: "Instrument Serif", "Newsreader", Georgia, serif;
+  --font-display-italic: "Newsreader Display", "Newsreader", Georgia, serif;
   --font-text: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
   --pixel-1: 27px;
   --pixel-2: 54px;

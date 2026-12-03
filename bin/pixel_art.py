@@ -68,7 +68,7 @@ def _clear_trees(c, k=15, scale=3):
     return np.asarray(closed).astype(float)
 
 
-def hero(width=360, height=160, crop_bottom=0.6, split=(0.425, 0.465), calm=0.14, fades=(0.12, 0.12, 0.3, 0.18)):
+def hero(width=360, height=148, crop_bottom=0.555, split=(0.425, 0.465), calm=0.14, fades=(0.12, 0.12, 0.26, 0.18)):
     """A wide winter scene: the trees on the right, open snow on the left for the title.
 
     The photo's left-hand trees are lifted out and that snow is stretched

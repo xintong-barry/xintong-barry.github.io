@@ -67,8 +67,9 @@ body:has(.optical-home)::before {
   isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: calc(var(--scene-w) * 160 / 360);
-  padding: 3rem 0 4rem;
+  // The scene's faded lower edge runs under the bio below.
+  min-height: calc(var(--scene-w) * 148 / 360 - 3rem);
+  padding: 2rem 0 1.5rem;
   margin: 0;
 }
 // Placed from the start of the text column, so the trees keep the same
@@ -144,11 +145,12 @@ body:has(.optical-home)::before {
 
 // ------------------------------------------------------------------ biography
 .optical-home .bio-strip {
+  position: relative; // above the hero scene's faded edge
   display: grid;
   grid-template-columns: 288px minmax(0, 40rem);
   gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: center;
-  padding: 1rem 0 clamp(3.5rem, 7vw, 6rem);
+  padding: 0 0 clamp(3.5rem, 7vw, 6rem);
 }
 // 96-pixel portrait at three screen pixels per pixel.
 .optical-home .portrait-pixel {
@@ -279,8 +281,12 @@ body:has(.optical-home)::before {
 .optical-home .research-directions h3 {
   margin: 0 0 0.6rem;
   color: var(--muted);
-  @include italic-type(clamp(1.75rem, 2.6vw, 2.25rem));
-  line-height: 1.05;
+  font-family: var(--font-display-italic);
+  font-size: clamp(1.6rem, 2.3vw, 2rem);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
 }
 .optical-home .research-directions p {
   margin: 0;
@@ -320,7 +326,10 @@ body:has(.optical-home)::before {
   object-fit: fill;
   background: none;
   image-rendering: pixelated;
-  transition: transform 140ms steps(2);
+  // The opacity step is the scroll reveal (see "motion" below).
+  transition:
+    transform 140ms steps(2),
+    opacity 0.6s steps(4, end) 0.15s;
 }
 .optical-home .paper-pixel-link:hover .paper-pixel,
 .optical-home .paper-pixel-link:focus-visible .paper-pixel {
@@ -450,7 +459,7 @@ body:has(.optical-home)::before {
   .optical-home .about-hero {
     display: block;
     min-height: 0;
-    padding: calc(var(--scene-w) * 160 / 360 * 0.84) 0 2.5rem;
+    padding: calc(var(--scene-w) * 148 / 360 * 0.84) 0 2.5rem;
   }
   .optical-home .hero-copy {
     max-width: none;
@@ -499,6 +508,49 @@ body:has(.optical-home)::before {
     font-size: 1rem;
   }
 }
+// --------------------------------------------------------------------- motion
+// html.home-motion is set by an inline script in _layouts/about.liquid (never
+// with reduced motion); assets/js/home-motion.js adds .is-visible to each
+// block while it is on screen. :where() keeps these rules easy to override.
+.home-motion
+  :where(
+    .optical-home .hero-copy > *,
+    .optical-home .bio-strip,
+    .optical-home .section-heading,
+    .optical-home .section-quote,
+    .optical-home .research-overview > p,
+    .optical-home .research-directions > li,
+    .optical-home .publications ol.bibliography > li,
+    .optical-home .news tr,
+    .optical-home .personal-note
+  ) {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 0.7s ease var(--reveal-delay, 0s),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0s);
+}
+.home-motion :where([data-side="above"]) {
+  transform: translateY(-1.25rem);
+}
+// Pixel art appears in a few hard steps, like an old screen redrawing. The
+// paper images carry their own transition next to their hover motion.
+.home-motion :where(.optical-home .hero-scene, .optical-home .portrait-pixel, .optical-home .paper-pixel) {
+  opacity: 0;
+  transition: opacity 0.6s steps(4, end) 0.15s;
+}
+.home-motion :where(.optical-home .hero-scene) {
+  transition-duration: 1s;
+  transition-delay: 0s;
+}
+.home-motion .is-visible {
+  opacity: 1;
+  transform: none;
+}
+.home-motion .is-visible :where(.portrait-pixel, .paper-pixel) {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .optical-home .paper-pixel,
   .optical-home .hero-links a::after,
