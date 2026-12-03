@@ -41,7 +41,7 @@
           {% endif %}
           {% if pixel_image %}
             <a class="paper-pixel-link" href="{{ entry_path | relative_url }}" aria-label="View original figure for {{ entry.title | escape }}">
-              <img class="preview paper-pixel" src="{{ pixel_path | relative_url }}" width="176" height="110" alt="" loading="lazy">
+              <img class="preview paper-pixel" src="{{ pixel_path | relative_url }}" width="48" height="48" alt="" loading="lazy">
             </a>
           {% else %}
             {%

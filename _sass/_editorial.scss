@@ -1,16 +1,18 @@
-// Warm, quiet editorial theme. Keep content and Jekyll components reusable.
+// Quiet monochrome theme. The paper is the snow tone of the homepage landscape.
+// Keep content and Jekyll components reusable.
 :root {
   color-scheme: light;
-  --global-bg-color: #faf9f6;
-  --global-text-color: #282824;
-  --global-text-color-light: #706f68;
-  --global-theme-color: #4e6159;
-  --global-hover-color: #283d33;
-  --global-divider-color: #deddd6;
-  --global-card-bg-color: #faf9f6;
-  --global-footer-bg-color: #faf9f6;
-  --global-footer-text-color: #706f68;
-  --global-footer-link-color: #282824;
+  --paper: #ececec;
+  --global-bg-color: #ececec;
+  --global-text-color: #1c1c1c;
+  --global-text-color-light: #636363;
+  --global-theme-color: #1c1c1c;
+  --global-hover-color: #000;
+  --global-divider-color: #cfcfcf;
+  --global-card-bg-color: #ececec;
+  --global-footer-bg-color: #ececec;
+  --global-footer-text-color: #636363;
+  --global-footer-link-color: #1c1c1c;
 }
 
 html {
@@ -18,11 +20,13 @@ html {
   scroll-padding-top: 110px;
 }
 body {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 15px;
+  background-color: var(--paper);
+  font-family: var(--font-text);
+  font-size: 17px;
   font-weight: 400;
-  line-height: 1.8;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
 }
 body.fixed-top-nav {
   padding-top: 94px;
@@ -35,8 +39,8 @@ body.fixed-top-nav {
   margin-top: 70px;
 }
 ::selection {
-  background: #dce3d9;
-  color: #282824;
+  background: #1c1c1c;
+  color: #ececec;
 }
 a {
   text-underline-offset: 4px;
@@ -70,14 +74,24 @@ summary:focus-visible {
   min-height: 94px;
   padding: 22px 0;
   border-bottom: 0;
-  background: rgba(250, 249, 246, 0.97);
+  background: rgba(236, 236, 236, 0.96);
   opacity: 1;
   box-shadow: none;
   .navbar-brand {
-    font-size: 15px;
-    font-weight: 500 !important;
-    letter-spacing: 0.17em;
-    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-text);
+    font-size: 19px;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    color: var(--global-text-color);
+  }
+  .brand-logo {
+    display: block;
+    width: 28px;
+    height: 28px;
   }
   .navbar-nav {
     gap: 24px;
@@ -85,16 +99,17 @@ summary:focus-visible {
   }
   .navbar-nav .nav-item .nav-link {
     padding: 9px 0;
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 0.035em;
+    @include label-type;
     color: var(--global-text-color-light);
+  }
+  .navbar-nav .nav-item .nav-link:hover {
+    color: var(--global-text-color);
   }
   .navbar-nav .nav-item.active > .nav-link {
     color: var(--global-text-color);
     text-decoration: underline;
     text-underline-offset: 7px;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: 2px;
   }
   .navbar-toggler {
     padding: 12px;
@@ -109,9 +124,9 @@ summary:focus-visible {
   margin-bottom: 50px;
 }
 .post-title {
-  font-size: clamp(36px, 5vw, 60px);
+  font-size: var(--pixel-3);
   font-weight: 400;
-  letter-spacing: -0.045em;
+  line-height: 1.05;
 }
 .post-description {
   max-width: 700px;
@@ -140,29 +155,26 @@ summary:focus-visible {
   margin: 0 0 30px;
 }
 .about-hero h1 .name-nickname {
-  color: #77766f;
+  color: #636363;
   font-weight: inherit;
 }
 
-// The reference site uses a serif wordmark with Helvetica-style body copy.
-body[data-typography="reference"] {
-  .about-hero h1,
-  .post-title,
-  .section-heading h2,
-  .cv .card-title,
-  #navbar .navbar-brand,
-  #navbar .navbar-nav .nav-link,
-  .publications ol.bibliography li .title {
-    font-family: Baskerville, "Baskerville Old Face", "Times New Roman", serif;
-    font-weight: 400;
-  }
-  .about-hero h1 {
-    letter-spacing: -0.025em;
-  }
-  #navbar .navbar-brand {
-    letter-spacing: 0.09em;
-    font-weight: 400 !important;
-  }
+// Pixel titles, italic gray subtitles, upright serif text.
+.about-hero h1,
+.post-title,
+.section-heading h2,
+.cv .card-title {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+.post-description {
+  @include italic-type(1.4rem);
+  line-height: 1.3;
+}
+.publications ol.bibliography li .title {
+  font-family: var(--font-text);
 }
 
 .introduction {
@@ -175,7 +187,7 @@ body[data-typography="reference"] {
 .introduction a,
 .research-section a {
   text-decoration: underline;
-  text-decoration-color: #bcc5bd;
+  text-decoration-color: #a8a8a8;
 }
 .hero-links {
   display: flex;
@@ -238,7 +250,7 @@ body[data-typography="reference"] {
     margin: 0;
     font-size: 19px;
     font-weight: 400;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
   h2 a {
     color: inherit;
@@ -248,9 +260,6 @@ body[data-typography="reference"] {
     font-size: 11px;
     color: var(--global-text-color-light);
   }
-}
-.research-intro {
-  margin-bottom: 26px;
 }
 .research-directions {
   list-style: none;
@@ -262,7 +271,7 @@ body[data-typography="reference"] {
   li {
     font-size: 13px;
     line-height: 1.9;
-    color: #64645d;
+    color: #4a4a4a;
   }
   b {
     display: block;
@@ -272,7 +281,7 @@ body[data-typography="reference"] {
     margin-bottom: 12px;
   }
 }
-.research-section > p:not(.research-intro) {
+.research-section > p {
   font-size: 13px;
 }
 .personal-note {
@@ -289,7 +298,7 @@ body[data-typography="reference"] {
     margin: 0;
   }
   .table tr + tr {
-    border-top: 1px solid #ecebe5;
+    border-top: 1px solid #d6d6d6;
   }
   .table th,
   .table td {
@@ -323,7 +332,7 @@ body[data-typography="reference"] {
   ol.bibliography li {
     margin-bottom: 34px;
     padding-bottom: 34px;
-    border-bottom: 1px solid #ecebe5;
+    border-bottom: 1px solid #d6d6d6;
     > .row {
       display: grid;
       grid-template-columns: 230px minmax(0, 1fr);
@@ -381,17 +390,15 @@ body[data-typography="reference"] {
     .links a.btn,
     .links button.btn {
       border: 0;
-      border-bottom: 1px solid #bfc4bd;
+      border-bottom: 2px solid #b9b9b9;
       border-radius: 0;
       background: none;
       color: var(--global-text-color);
       box-shadow: none;
       padding: 0 0 2px;
       margin: 0;
-      font-family: inherit;
-      font-size: 10px;
+      @include label-type;
       line-height: 1.8;
-      letter-spacing: 0.07em;
     }
     .links .btn:hover {
       color: var(--global-theme-color);
@@ -417,7 +424,7 @@ body[data-typography="reference"] {
   padding: 26px 0 !important;
 }
 .cv .card-title {
-  font-size: 20px;
+  font-size: var(--pixel-2);
   font-weight: 400;
 }
 footer.sticky-bottom {
@@ -596,23 +603,29 @@ body {
     z-index: -1;
     pointer-events: none;
     background: url("../img/site-background.webp") center center / cover no-repeat;
-    opacity: 0.2;
+    filter: grayscale(1);
+    opacity: 0.16;
   }
 }
 #navbar {
-  background: rgba(250, 249, 246, 0.93);
+  background: rgba(236, 236, 236, 0.94);
 }
 footer.sticky-bottom {
-  background: rgba(250, 249, 246, 0.72);
+  background: rgba(236, 236, 236, 0.72);
+  @include label-type;
+  font-size: 11px;
 }
-body[data-typography="reference"] {
-  main h1,
-  main h2,
-  main h3,
-  main h4 {
-    font-family: Baskerville, "Baskerville Old Face", "Times New Roman", serif;
-    font-weight: 400;
-  }
+main h1,
+main h2 {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+main h3,
+main h4 {
+  font-family: var(--font-text);
+  font-weight: 500;
 }
 .site-content {
   min-height: calc(100vh - 310px);
@@ -628,7 +641,8 @@ body[data-typography="reference"] {
   margin-bottom: 0;
 }
 .editorial-page > article > h2 {
-  font-size: 26px;
+  font-size: var(--pixel-2);
+  line-height: 1.1;
   margin: 50px 0 22px;
   padding-top: 24px;
   border-top: 1px solid var(--global-divider-color);
@@ -660,16 +674,20 @@ body[data-typography="reference"] {
   width: 100%;
   padding: 14px 16px;
   margin: 0 0 42px;
-  border: 1px solid #d5d3ca;
+  border: 1px solid #c4c4c4;
   border-radius: 0;
-  background: rgba(250, 249, 246, 0.8);
+  background: rgba(236, 236, 236, 0.8);
   color: var(--global-text-color);
   font: inherit;
   font-size: 16px;
 }
 .publications h2.bibliography {
-  color: #5d6059;
-  border-color: #c7c7bd;
+  color: #555;
+  border-color: #c4c4c4;
+}
+.publications h2.bibliography {
+  font-size: var(--pixel-2);
+  line-height: 1.1;
 }
 .publications h3.bibliography {
   font-size: 19px;
@@ -723,9 +741,7 @@ body[data-typography="reference"] {
   display: inline-flex;
   align-items: center;
   padding: 12px 0;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 12px;
-  letter-spacing: 0;
+  @include label-type;
   line-height: 2;
 }
 .cv {
@@ -735,7 +751,8 @@ body[data-typography="reference"] {
     margin-top: 28px !important;
   }
   .card-title {
-    font-size: 26px;
+    font-size: var(--pixel-2);
+    line-height: 1.1;
     margin-bottom: 24px;
   }
   .list-group-item {
@@ -754,8 +771,8 @@ body[data-typography="reference"] {
     padding: 5px 0;
     min-width: 0 !important;
     white-space: normal;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-weight: 400 !important;
+    @include label-type;
+    font-weight: 500 !important;
     font-size: 11px;
     text-align: left;
   }
@@ -784,7 +801,7 @@ body[data-typography="reference"] {
   }
 }
 .header-bar h1 {
-  font-size: 52px;
+  font-size: var(--pixel-3);
   color: var(--global-text-color);
 }
 .projects h2.category {
@@ -797,11 +814,10 @@ body[data-typography="reference"] {
   border-radius: 0;
   box-shadow: none;
   border: 1px solid var(--global-divider-color);
-  background: rgba(250, 249, 246, 0.8);
+  background: rgba(236, 236, 236, 0.8);
 }
 .post-list .post-title {
-  font-size: 26px;
-  letter-spacing: -0.02em;
+  font-size: var(--pixel-2);
 }
 @media (max-width: 991.98px) {
   #navbar .navbar-collapse {
@@ -856,13 +872,13 @@ body[data-typography="reference"] {
     padding-bottom: 24px;
   }
   .post-title {
-    font-size: 38px;
+    font-size: var(--pixel-2);
   }
   .post-description {
-    font-size: 13px;
+    font-size: 1.25rem;
   }
   .editorial-page > article > h2 {
-    font-size: 24px;
+    font-size: var(--pixel-2);
     margin-top: 38px;
   }
   .editorial-page > article > ul > li {
@@ -870,7 +886,7 @@ body[data-typography="reference"] {
     font-size: 13px;
   }
   .cv .card-title {
-    font-size: 24px;
+    font-size: var(--pixel-2);
   }
   .cv table td,
   .cv table th {
