@@ -1,24 +1,15 @@
 // Homepage: a monochrome page laid on the snow of a pixel landscape.
 // The pixel art comes from bin/pixel_art.py; its lightest tone is transparent,
 // so --paper is the snow everywhere.
-$arrow: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M0 5h10.5M7 1.5 10.5 5 7 8.5' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E";
-
 body:has(.optical-home) {
   overflow-x: clip;
-}
-body:has(.optical-home)::before {
-  display: none;
 }
 .site-content:has(.optical-home) {
   margin-top: 0;
 }
 
+// Color tokens (--ink, --muted, --dots, ...) are defined in _editorial.scss.
 .optical-home {
-  --ink: #1c1c1c;
-  --ink-soft: #3a3a3a;
-  --muted: #636363;
-  --rule: #c9c9c9;
-  --dots: repeating-linear-gradient(90deg, #b5b5b5 0 4px, transparent 4px 8px);
   // One landscape pixel is 5 CSS pixels on wide screens.
   --scene-w: 1440px; // 4 CSS pixels per landscape pixel (360 wide)
   color: var(--ink);
@@ -339,20 +330,12 @@ body:has(.optical-home)::before {
 }
 
 // --------------------------------------------------------------- publications
-.optical-home .publications ol.bibliography li {
-  margin: 0;
-  padding: 2.25rem 0;
-  border-bottom: 1px solid #d3d3d3;
-}
+// Rows, titles, authors and links are styled in _editorial.scss (shared with
+// /publications/); the homepage adds pixel thumbnails and research groups.
 .optical-home .publications ol.bibliography li:first-child {
   padding-top: 0.75rem;
 }
-.optical-home .publications ol.bibliography li:last-child {
-  border-bottom: 0;
-}
 .optical-home .publications ol.bibliography li > .row {
-  grid-template-columns: 192px minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: center;
 }
 .optical-home .paper-pixel-link {
@@ -368,6 +351,8 @@ body:has(.optical-home)::before {
   max-height: none;
   object-fit: fill;
   background: none;
+  filter: none;
+  mix-blend-mode: normal;
   image-rendering: pixelated;
   // The opacity step is the scroll reveal (see "motion" below).
   transition:
@@ -377,60 +362,6 @@ body:has(.optical-home)::before {
 .optical-home .paper-pixel-link:hover .paper-pixel,
 .optical-home .paper-pixel-link:focus-visible .paper-pixel {
   transform: translate(-4px, -4px);
-}
-.optical-home .publications ol.bibliography li .title {
-  margin-bottom: 0.6rem;
-  color: var(--ink);
-  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
-  font-weight: 500;
-  line-height: 1.32;
-  letter-spacing: -0.005em;
-}
-.optical-home .publications .title-link {
-  color: inherit;
-  text-decoration-color: transparent;
-}
-.optical-home .publications .title-link:hover {
-  text-decoration-color: var(--ink);
-}
-.optical-home .publications ol.bibliography li .author {
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.5;
-}
-.optical-home .publications ol.bibliography li .author em {
-  color: var(--ink);
-  font-style: normal;
-  font-weight: 500;
-}
-.optical-home .publications ol.bibliography li .author a,
-.optical-home .publications ol.bibliography li .more-authors {
-  color: inherit;
-}
-.optical-home .publications ol.bibliography li .periodical {
-  margin-top: 0.2rem;
-  color: var(--muted);
-  @include italic-type(1.25rem);
-  line-height: 1.3;
-}
-.optical-home .publications ol.bibliography li .periodical em {
-  font-style: italic;
-}
-.optical-home .publications ol.bibliography li .links {
-  gap: 1.25rem;
-  margin-top: 1rem;
-}
-.optical-home .publications ol.bibliography li .links .btn {
-  border-bottom-color: #a9a9a9;
-}
-.optical-home .publications ol.bibliography li .links .btn:hover {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
-}
-.optical-home .publications ol.bibliography li .hidden p {
-  color: var(--ink-soft);
-  font-size: 1rem;
-  line-height: 1.65;
 }
 
 // Selected papers are grouped under the research directions' names.
@@ -453,32 +384,7 @@ body:has(.optical-home)::before {
   font-size: 0.9375rem;
 }
 
-// ----------------------------------------------------------------------- news
-.optical-home .news .table tr + tr {
-  border-top: 1px solid #d3d3d3;
-}
-.optical-home .news .table th,
-.optical-home .news .table td {
-  padding: 1rem 0;
-}
-.optical-home .news .table th {
-  width: 10rem !important;
-  color: var(--muted);
-  @include label-type;
-  font-weight: 400;
-  line-height: 2;
-}
-.optical-home .news .table td {
-  color: var(--ink);
-  font-size: 1.0625rem;
-  line-height: 1.55;
-}
-.optical-home .news .table td a {
-  text-decoration-color: #a3a3a3;
-}
-.optical-home .news .table td a:hover {
-  text-decoration-color: var(--ink);
-}
+// News rows are styled in _editorial.scss (shared with /news/).
 
 // --------------------------------------------------------------------- beyond
 .optical-home .personal-note {
@@ -563,8 +469,6 @@ body:has(.optical-home)::before {
     flex-wrap: wrap;
   }
   .optical-home .publications ol.bibliography li > .row {
-    grid-template-columns: 96px minmax(0, 1fr);
-    gap: 1.25rem;
     align-items: start;
   }
   .optical-home .paper-pixel-link,
@@ -575,32 +479,6 @@ body:has(.optical-home)::before {
   .optical-home .publications ol.bibliography li .preview.paper-pixel {
     width: 96px;
     height: 96px;
-  }
-  .optical-home .publications ol.bibliography li .title {
-    font-size: 1.125rem;
-  }
-  // An opened abstract or BibTeX block reaches back under the thumbnail.
-  .optical-home .publications ol.bibliography li .hidden {
-    margin-left: calc(-96px - 1.25rem);
-  }
-  .optical-home .news .table tr {
-    display: block;
-    padding: 1rem 0;
-  }
-  .optical-home .news .table th,
-  .optical-home .news .table td {
-    display: block;
-    width: auto !important;
-    padding: 0;
-  }
-  .optical-home .news .table th {
-    width: 6.5rem !important;
-    padding-right: 1rem;
-    white-space: normal;
-    line-height: 1.8;
-  }
-  .optical-home .news .table td {
-    font-size: 1rem;
   }
 }
 // --------------------------------------------------------------------- motion

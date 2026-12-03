@@ -9,9 +9,12 @@ layout: default
 {% endif %}
 
 <div class="post editorial-page">
-  <header class="post-header">
+  <header class="post-header has-scene">
+    {% include page-scene.liquid %}
     <h1 class="post-title">{{ page.title }}</h1>
-    <p class="post-description">{{ page.description }}</p>
+    {% if page.description %}
+      <p class="post-description">{{ page.description }}</p>
+    {% endif %}
   </header>
 
   <article>

@@ -1,8 +1,18 @@
 // Quiet monochrome theme. The paper is the snow tone of the homepage landscape.
 // Keep content and Jekyll components reusable.
+$arrow: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M0 5h10.5M7 1.5 10.5 5 7 8.5' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E";
+
 :root {
   color-scheme: light;
   --paper: #ececec;
+  --ink: #1c1c1c;
+  --ink-soft: #3a3a3a;
+  --muted: #636363;
+  --rule: #c9c9c9;
+  --hairline: #d3d3d3;
+  // Dotted rules: 4px dashes, like one row of the landscape's dither.
+  --dots: repeating-linear-gradient(90deg, #b5b5b5 0 4px, transparent 4px 8px);
+  --dots-v: repeating-linear-gradient(180deg, #b5b5b5 0 4px, transparent 4px 8px);
   --global-bg-color: #ececec;
   --global-text-color: #1c1c1c;
   --global-text-color-light: #636363;
@@ -290,6 +300,7 @@ summary:focus-visible {
   font-size: 13px;
   line-height: 1.95;
 }
+// News list: shared by the homepage and /news/.
 .news {
   .table-responsive {
     overflow: visible;
@@ -298,45 +309,61 @@ summary:focus-visible {
     margin: 0;
   }
   .table tr + tr {
-    border-top: 1px solid #d6d6d6;
+    border-top: 1px solid var(--hairline);
   }
   .table th,
   .table td {
-    padding: 13px 0;
+    padding: 1rem 0;
     vertical-align: baseline;
-    line-height: 1.7;
-    font-size: 13px;
   }
   .table th {
-    width: 150px !important;
+    width: 10rem !important;
     padding-right: 26px;
     white-space: nowrap;
-    font-size: 11px;
+    color: var(--muted);
+    @include label-type;
     font-weight: 400;
-    color: var(--global-text-color-light);
+    line-height: 2;
+  }
+  .table td {
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.55;
   }
   .table td a {
-    color: var(--global-text-color);
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: #a3a3a3;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+  .table td a:hover {
+    text-decoration-color: var(--ink);
   }
 }
 
+// Publication rows: shared by the homepage and /publications/.
 .publications {
   margin-top: 0;
   h2.bibliography {
     text-align: left;
-    color: var(--global-text-color-light);
-    font-size: 16px;
+    color: var(--ink);
+    font-size: var(--pixel-2);
     font-weight: 400;
-    margin-top: 50px;
+    line-height: 1;
+    margin: 4rem 0 0.5rem;
+    padding-top: 1.75rem;
+    border-top: 0;
+    background: var(--dots) top left / 100% 2px no-repeat;
   }
   ol.bibliography li {
-    margin-bottom: 34px;
-    padding-bottom: 34px;
-    border-bottom: 1px solid #d6d6d6;
+    margin: 0;
+    padding: 2.25rem 0;
+    border-bottom: 1px solid var(--hairline);
     > .row {
       display: grid;
-      grid-template-columns: 230px minmax(0, 1fr);
-      gap: 38px;
+      grid-template-columns: 192px minmax(0, 1fr);
+      gap: clamp(1.5rem, 4vw, 3.5rem);
       margin: 0;
       align-items: start;
     }
@@ -355,45 +382,79 @@ summary:focus-visible {
     .abbr figure {
       margin: 0;
     }
+    // Figures are shown in the site's grays and blend into the paper;
+    // their colors come back on hover and when opened.
     .preview {
+      display: block;
       width: 100%;
-      max-height: 180px;
+      max-height: 192px;
       object-fit: contain;
-      background: white;
+      object-position: left top;
+      background: none;
       border-radius: 0 !important;
       box-shadow: none !important;
+      filter: grayscale(1);
+      mix-blend-mode: multiply;
+      transition: filter 200ms ease;
+    }
+    .abbr figure:hover .preview,
+    .abbr figure:focus-within .preview {
+      filter: none;
     }
     .title {
-      font-size: 17px;
+      margin-bottom: 0.6rem;
+      color: var(--ink);
+      font-size: clamp(1.2rem, 1.8vw, 1.45rem);
       font-weight: 500;
-      line-height: 1.5;
-      letter-spacing: -0.015em;
-      margin-bottom: 10px;
+      line-height: 1.32;
+      letter-spacing: -0.005em;
     }
-    .author,
-    .periodical {
-      font-size: 12px;
-      line-height: 1.9;
+    .title-link {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+    }
+    .title-link:hover {
+      text-decoration-color: var(--ink);
     }
     .author {
-      color: var(--global-text-color-light);
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .author em {
+      color: var(--ink);
+      font-style: normal;
+      font-weight: 500;
+    }
+    .author a,
+    .more-authors {
+      color: inherit;
+    }
+    .periodical {
+      margin-top: 0.2rem;
+      color: var(--muted);
+      @include italic-type(1.25rem);
+      line-height: 1.3;
     }
     .periodical em {
-      font-style: normal;
+      font-style: italic;
     }
     .links {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 12px;
+      gap: 1.25rem;
+      margin-top: 1rem;
     }
     .links a.btn,
     .links button.btn {
       border: 0;
-      border-bottom: 2px solid #b9b9b9;
+      border-bottom: 2px solid #a9a9a9;
       border-radius: 0;
       background: none;
-      color: var(--global-text-color);
+      color: var(--ink);
       box-shadow: none;
       padding: 0 0 2px;
       margin: 0;
@@ -401,27 +462,36 @@ summary:focus-visible {
       line-height: 1.8;
     }
     .links .btn:hover {
-      color: var(--global-theme-color);
-      border-color: var(--global-theme-color);
+      color: var(--ink);
+      border-color: var(--ink);
     }
     .hidden {
       text-align: left;
     }
     .hidden p {
-      line-height: 1.8;
       margin: 20px 0 0;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      line-height: 1.65;
     }
     div.abstract.hidden.open {
       border: 0;
     }
   }
+  ol.bibliography li:last-child {
+    border-bottom: 0;
+  }
+}
+.medium-zoom-image--opened {
+  filter: none !important;
+  mix-blend-mode: normal !important;
 }
 .cv .card {
   border: 0;
-  border-top: 1px solid var(--global-divider-color);
   border-radius: 0;
   box-shadow: none;
-  padding: 26px 0 !important;
+  padding: 1.75rem 0 0 !important;
+  background: var(--dots) top left / 100% 2px no-repeat;
 }
 .cv .card-title {
   font-size: var(--pixel-2);
@@ -450,10 +520,6 @@ footer.sticky-bottom {
   }
   .research-directions {
     gap: 24px;
-  }
-  .publications ol.bibliography li > .row {
-    grid-template-columns: 180px minmax(0, 1fr);
-    gap: 28px;
   }
 }
 @media (max-width: 760px) {
@@ -513,32 +579,7 @@ footer.sticky-bottom {
   .research-directions b {
     margin-bottom: 6px;
   }
-  .news .table th {
-    width: 92px !important;
-    padding-right: 16px;
-    font-size: 10px;
-    white-space: normal;
-  }
-  .news .table td {
-    font-size: 12px;
-  }
   .publications ol.bibliography li {
-    > .row {
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-    .abbr {
-      max-width: 280px !important;
-    }
-    .preview {
-      max-height: 200px;
-    }
-    .title {
-      font-size: 16px;
-    }
-    .links {
-      gap: 22px;
-    }
     .links a.btn,
     .links button.btn {
       padding-top: 8px;
@@ -591,27 +632,13 @@ footer.sticky-bottom {
   }
 }
 
-// The supplied photograph remains 80% transparent over the warm paper color.
-body {
-  position: relative;
-  isolation: isolate;
-  min-height: 100vh;
-  &::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: url("../img/site-background.webp") center center / cover no-repeat;
-    filter: grayscale(1);
-    opacity: 0.16;
-  }
-}
+// Every page sits on flat snow-colored paper; the landscape itself appears
+// only as pixel art (homepage hero, and .page-scene beside inner page titles).
 #navbar {
-  background: #ececec;
+  background: var(--paper);
 }
 footer.sticky-bottom {
-  background: rgba(236, 236, 236, 0.72);
+  background: var(--paper);
   @include label-type;
   font-size: 11px;
 }
@@ -630,71 +657,144 @@ main h4 {
 .site-content {
   min-height: calc(100vh - 310px);
 }
+// ------------------------------------------------------------ inner pages
+// Page header: title and description on the left, the homepage's trees on
+// the right, standing on a dotted ground line.
 .post-header {
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--global-divider-color);
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 0;
+  background: var(--dots) bottom left / 100% 2px no-repeat;
+}
+.post-header.has-scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 236px;
+  padding-right: 440px;
 }
 .post-header .post-title {
-  margin-bottom: 18px;
+  margin-bottom: 1rem;
+  color: var(--ink);
+  text-wrap: balance;
 }
 .post-header .post-description {
+  max-width: 34rem;
   margin-bottom: 0;
+  color: var(--muted);
+  text-wrap: pretty;
 }
-.editorial-page > article > h2 {
+// Source pixels 150-356 (the trees and their fog) at two screen pixels each.
+.page-scene {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  width: 412px;
+  height: 296px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.page-scene img {
+  display: block;
+  width: 720px;
+  max-width: none;
+  height: 296px;
+  margin-left: -300px;
+  image-rendering: pixelated;
+}
+.editorial-page > article > h2,
+.post-article #markdown-content > h2 {
+  color: var(--ink);
   font-size: var(--pixel-2);
-  line-height: 1.1;
-  margin: 50px 0 22px;
-  padding-top: 24px;
-  border-top: 1px solid var(--global-divider-color);
+  line-height: 1;
+  text-wrap: balance;
+  margin: 4rem 0 1.5rem;
+  padding-top: 1.75rem;
+  border-top: 0;
+  background: var(--dots) top left / 100% 2px no-repeat;
 }
+// The first heading follows the header's own dotted line.
 .editorial-page > article > h2:first-child {
   margin-top: 0;
-  border-top: 0;
   padding-top: 0;
+  background: none;
 }
+// Activities: one entry per row, hairlines between, no bullets.
 .editorial-page > article > ul {
-  padding-left: 19px;
+  max-width: 38rem; // about 80 characters a line
+  padding-left: 0;
+  list-style: none;
 }
 .editorial-page > article > ul > li {
-  margin-bottom: 22px;
-  padding-left: 6px;
+  margin: 0;
+  padding: 0.85rem 0;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.editorial-page > article > ul > li + li {
+  border-top: 1px solid var(--hairline);
+}
+.editorial-page > article > ul > li em {
+  color: var(--ink);
+}
+.editorial-page > article > ul > li strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 .editorial-page article {
   overflow-wrap: anywhere;
 }
+.editorial-page > article > p {
+  max-width: 42rem;
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+.editorial-page > article > p a,
+.editorial-page > article > ul a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: #a3a3a3;
+  text-underline-offset: 0.22em;
+}
+.editorial-page > article > p a:hover,
+.editorial-page > article > ul a:hover {
+  text-decoration-color: var(--ink);
+}
 .bibsearch-label {
   display: block;
-  margin-bottom: 8px;
-  color: var(--global-text-color-light);
-  font-size: 11px;
-  letter-spacing: 0.06em;
+  margin-bottom: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
 }
 #bibsearch {
   display: block;
   width: 100%;
-  padding: 14px 16px;
-  margin: 0 0 42px;
-  border: 1px solid #c4c4c4;
+  max-width: 28rem;
+  padding: 0.6rem 0;
+  margin: 0 0 1rem;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
   border-radius: 0;
-  background: rgba(236, 236, 236, 0.8);
-  color: var(--global-text-color);
+  background: transparent;
+  color: var(--ink);
   font: inherit;
-  font-size: 16px;
+  font-size: 1.0625rem;
 }
-.publications h2.bibliography {
-  color: #555;
-  border-color: #c4c4c4;
+#bibsearch::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
-.publications h2.bibliography {
-  font-size: var(--pixel-2);
-  line-height: 1.1;
+#bibsearch:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
 }
 .publications h3.bibliography {
-  font-size: 19px;
-  margin-top: 24px;
-}
-.publications ol.bibliography li .preview {
-  background: rgba(255, 255, 255, 0.45);
+  color: var(--ink);
+  @include italic-type(1.5rem);
+  margin-top: 1.5rem;
 }
 .content-with-toc {
   display: grid;
@@ -713,51 +813,105 @@ main h4 {
   top: 116px;
   .contents-label {
     margin-bottom: 20px;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--global-text-color-light);
+    color: var(--muted);
+    @include label-type;
+    font-size: 11px;
+    font-weight: 400;
   }
   #toc-sidebar {
     position: static;
     visibility: visible;
     height: auto;
-    border-left: 1px solid var(--global-divider-color);
+    border-left: 0;
+    background: var(--dots-v) top left / 2px 100% no-repeat;
   }
   #toc-sidebar a {
-    font-size: 12px;
-    line-height: 1.5;
-    padding: 7px 0 7px 16px;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    padding: 6px 0 6px 18px;
     border: 0;
   }
   #toc-sidebar a:hover,
   #toc-sidebar a.active {
-    color: var(--global-theme-color);
+    color: var(--ink);
+  }
+  #toc-sidebar a.active {
     font-weight: 500;
   }
 }
-.cv-download {
-  float: right;
-  display: inline-flex;
-  align-items: center;
-  padding: 12px 0;
-  @include label-type;
-  line-height: 2;
+// "Download PDF" sits on the title's baseline, styled like the homepage's links.
+.cv-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  margin-bottom: 1rem;
 }
+.cv-title-row .post-title {
+  margin-bottom: 0 !important;
+}
+.cv-download {
+  display: inline-block;
+  padding: 6px 0;
+  border-bottom: 2px solid var(--ink);
+  color: var(--ink);
+  @include label-type;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.cv-download::after {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 10px;
+  margin-left: 0.55em;
+  vertical-align: -0.05em;
+  background: currentColor;
+  -webkit-mask: url($arrow) center / contain no-repeat;
+  mask: url($arrow) center / contain no-repeat;
+  transform: rotate(-45deg);
+  transition: transform 160ms ease;
+}
+.cv-download:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+.cv-download:hover::after {
+  transform: rotate(-45deg) translateX(3px);
+}
+// CV: the template's icons and light weights give way to the homepage's
+// type: ink role titles, gray italic institutions, square pixel bullets.
 .cv {
   overflow-wrap: anywhere;
+  color: var(--ink-soft);
   .card {
-    background: transparent;
-    margin-top: 28px !important;
+    margin-top: 4rem !important;
+  }
+  > .card:first-of-type {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    background: none;
   }
   .card-title {
+    color: var(--ink);
     font-size: var(--pixel-2);
-    line-height: 1.1;
-    margin-bottom: 24px;
+    line-height: 1;
+    text-wrap: balance;
+    margin-bottom: 1.5rem;
+  }
+  .font-weight-light {
+    font-weight: 400 !important;
   }
   .list-group-item {
-    padding: 18px 0;
+    padding: 1.25rem 0;
+    border: 0;
     background: transparent;
+    color: var(--ink-soft);
+  }
+  .list-group-item + .list-group-item {
+    border-top: 1px solid var(--hairline);
   }
   .list-group-item:first-child {
     padding-top: 0;
@@ -767,37 +921,286 @@ main h4 {
   }
   .card .list-group-item .badge {
     background: transparent !important;
-    color: var(--global-text-color-light) !important;
-    padding: 5px 0;
+    color: var(--muted) !important;
+    padding: 0.3rem 0 0;
     min-width: 0 !important;
     white-space: normal;
     @include label-type;
-    font-weight: 500 !important;
-    font-size: 11px;
+    font-weight: 400 !important;
+    line-height: 1.6;
     text-align: left;
   }
-  .title {
-    font-size: 14px;
-    line-height: 1.7;
-    font-weight: 500 !important;
+  p.location {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+    white-space: normal;
   }
+  .title {
+    margin-bottom: 0.15rem;
+    color: var(--ink);
+    font-size: 1.125rem;
+    line-height: 1.4;
+    font-weight: 600 !important;
+  }
+  i.iconlocation,
+  i.iconinstitution,
+  i.icondepartment {
+    display: none;
+  }
+  td:has(> i.iconinstitution),
+  td:has(> i.icondepartment) {
+    display: none;
+  }
+  table.institution {
+    margin-bottom: 0;
+  }
+  td.institution,
+  td.department {
+    padding: 0;
+    color: var(--muted);
+    @include italic-type(1.1875rem);
+    line-height: 1.35;
+  }
+  // Square bullets, one pixel of the landscape at two screen pixels.
   .items,
   .subitems {
-    padding-left: 20px;
+    max-width: 36rem; // about 80 characters a line
+    margin: 0.6rem 0 0;
+    padding-left: 1.1rem;
+    list-style: none;
   }
   .items li,
   .subitems li {
-    margin: 7px 0;
-    line-height: 1.8;
+    position: relative;
+    margin: 0.35rem 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    text-wrap: pretty;
   }
-  .institution,
-  .department {
-    font-size: 12px;
-    color: var(--global-text-color-light);
+  .items li::before,
+  .subitems li::before {
+    content: "";
+    position: absolute;
+    left: -1.1rem;
+    top: 0.68em;
+    width: 4px;
+    height: 4px;
+    background: var(--muted);
+  }
+  .subitems .subitems li::before {
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--muted);
+  }
+  b,
+  strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: #a3a3a3;
+    text-underline-offset: 0.22em;
+  }
+  a:hover {
+    text-decoration-color: var(--ink);
+  }
+  // Sub-headings in nested lists (e.g. "Peer-Reviewed Journal Articles").
+  .list-group-item > h3 {
+    margin: 0 0 0.25rem;
+    color: var(--ink);
+    font-family: var(--font-display-italic);
+    font-size: 1.375rem;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  // General information: gray labels, ink values.
+  table.table {
+    margin: 0;
+  }
+  table.table td {
+    padding: 0.4rem 2rem 0.4rem 0 !important;
+    vertical-align: baseline;
+  }
+  table.table td b {
+    color: var(--muted);
+    @include label-type;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  table.table td.text {
+    color: var(--ink);
+    font-size: 1.0625rem;
   }
   table td,
   table th {
+    line-height: 1.6;
+  }
+}
+@media (min-width: 768px) {
+  .cv .items {
+    margin-left: 1.5rem;
+  }
+}
+// News posts: a smaller title, the date as a label, a readable measure.
+.post-article .post-title {
+  font-size: var(--pixel-2);
+  line-height: 1.05;
+}
+.post-article .post-meta,
+.post-article .post-tags {
+  margin: 0;
+  color: var(--muted);
+  @include label-type;
+  font-weight: 400;
+}
+.post-article .post-tags {
+  margin-top: 0.4rem;
+}
+.post-article .post-content {
+  max-width: 42rem;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+.post-article .post-content p {
+  text-wrap: pretty;
+}
+.post-article .post-content a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: #a3a3a3;
+  text-underline-offset: 0.22em;
+}
+.post-article .post-content a:hover {
+  text-decoration-color: var(--ink);
+}
+.post-article .post-content em {
+  color: var(--ink);
+}
+.post-back {
+  margin: 3.5rem 0 0;
+  padding-top: 1.75rem;
+  background: var(--dots) top left / 100% 2px no-repeat;
+}
+.section-link {
+  color: var(--ink);
+  @include label-type;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.section-link::after {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 10px;
+  margin-left: 0.55em;
+  vertical-align: -0.05em;
+  background: currentColor;
+  -webkit-mask: url($arrow) center / contain no-repeat;
+  mask: url($arrow) center / contain no-repeat;
+  transition: transform 160ms ease;
+}
+.section-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.section-link:hover::after {
+  transform: translateX(3px);
+}
+// The scene shrinks to one screen pixel per pixel where the column is narrower.
+@media (max-width: 1199.98px) {
+  .post-header.has-scene {
+    min-height: 170px;
+    padding-right: 232px;
+  }
+  .page-scene {
+    width: 206px;
+    height: 148px;
+  }
+  .page-scene img {
+    width: 360px;
+    height: 148px;
+    margin-left: -150px;
+  }
+}
+// On phones it stands above the title instead of beside it.
+@media (max-width: 719.98px) {
+  .post-header.has-scene {
+    min-height: 0;
+    padding-right: 0;
+  }
+  .page-scene {
+    position: static;
+    margin: 0 0 1.25rem auto;
+  }
+  .post-article .post-title {
+    font-size: var(--pixel-1);
+    line-height: 1.15;
+  }
+  // Section headings drop one pixel step (54 -> 27px) so words like
+  // "Presentations" fit the column; the grid stays one font pixel per CSS pixel.
+  .editorial-page > article > h2,
+  .post-article #markdown-content > h2,
+  .cv .card-title,
+  .publications h2.bibliography {
+    font-size: var(--pixel-1);
+    line-height: 1.15;
+  }
+  .publications h2.bibliography {
+    margin-top: 3rem;
+  }
+  .editorial-page > article > h2,
+  .post-article #markdown-content > h2 {
+    margin-top: 3rem;
+  }
+  .cv .card {
+    margin-top: 3rem !important;
+  }
+  .cv .card-title {
+    margin-bottom: 1rem;
+  }
+  // News: the date sits above its item.
+  .news .table tr {
+    display: block;
+    padding: 1rem 0;
+  }
+  .news .table th,
+  .news .table td {
+    display: block;
+    width: auto !important;
+    padding: 0;
+  }
+  .news .table th {
+    white-space: normal;
     line-height: 1.8;
+  }
+  .news .table td {
+    font-size: 1rem;
+  }
+  // Publications: a small thumbnail beside each entry.
+  .publications ol.bibliography li > .row {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .publications ol.bibliography li .abbr {
+    width: 96px;
+    max-width: 96px !important;
+  }
+  .publications ol.bibliography li .preview {
+    max-height: 96px;
+  }
+  .publications ol.bibliography li .title {
+    font-size: 1.125rem;
+  }
+  // An opened abstract or BibTeX block reaches back under the thumbnail.
+  .publications ol.bibliography li .hidden {
+    margin-left: calc(-96px - 1.25rem);
   }
 }
 .header-bar h1 {
@@ -863,10 +1266,6 @@ main h4 {
   }
 }
 @media (max-width: 600px) {
-  body::before {
-    background-image: url("../img/site-background-mobile.webp");
-    background-position: 55% center;
-  }
   .post-header {
     margin-bottom: 30px;
     padding-bottom: 24px;
@@ -877,23 +1276,8 @@ main h4 {
   .post-description {
     font-size: 1.25rem;
   }
-  .editorial-page > article > h2 {
-    font-size: var(--pixel-2);
-    margin-top: 38px;
-  }
   .editorial-page > article > ul > li {
-    margin-bottom: 20px;
-    font-size: 13px;
-  }
-  .cv .card-title {
-    font-size: var(--pixel-2);
-  }
-  .cv table td,
-  .cv table th {
-    font-size: 12px;
-  }
-  .cv .list-group-item {
-    font-size: 13px;
+    font-size: 1rem;
   }
   .cv .list-group-item > .row {
     display: block;
@@ -911,11 +1295,7 @@ main h4 {
     margin-bottom: 10px;
   }
   .cv-download {
-    font-size: 10px;
-    padding-top: 8px;
-  }
-  .publications ol.bibliography li .preview {
-    max-height: 220px;
+    padding: 10px 0;
   }
   .hero-links a {
     display: inline-block;
@@ -930,9 +1310,6 @@ main h4 {
   }
 }
 @media print {
-  body::before {
-    display: none;
-  }
   .page-contents,
   .cv-download {
     display: none;
