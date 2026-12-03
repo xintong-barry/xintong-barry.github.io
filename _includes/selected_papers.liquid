@@ -1,3 +1,18 @@
+{% comment %}
+  Selected papers, grouped by research direction in the same order as the
+  Research section. A selected paper that fits neither group still shows,
+  under "Other work".
+{% endcomment %}
+{% capture other_count %}{% bibliography_count --query @*[selected=true && title!~hotoacoustic && title!~uantum] %}{% endcapture %}
 <div class="publications">
-  {% bibliography --template home_bib --group_by none --query @*[selected=true]* %}
+  <h3 class="paper-group-title">Photoacoustic imaging</h3>
+  {% bibliography --template home_bib --group_by none --query @*[selected=true && title~=hotoacoustic] %}
+  <h3 class="paper-group-title">Quantum imaging</h3>
+  {% bibliography --template home_bib --group_by none --query @*[selected=true && title~=uantum] %}
+  {% assign other_count = other_count | strip | plus: 0 %}
+  {% if other_count > 0 %}
+    <h3 class="paper-group-title">Other work</h3>
+    {% bibliography --template home_bib --group_by none --query @*[selected=true && title!~hotoacoustic && title!~uantum] %}
+  {% endif %}
+  <p class="paper-note"><sup>*</sup> Equal contribution</p>
 </div>

@@ -23,7 +23,7 @@ quotes:
     author: Walt Whitman
     source: Song of Myself
 personal_note: >-
-  In my free time, I love diving into visual art and vibing to some indie tunes—preferably with a good cup of coffee. As of 07/2025, my favorite artist is <a href="https://www.sugimotohiroshi.com/">Hiroshi Sugimoto</a>. I am also a fan of photography (<a href="/photos/">my photographs</a>) as well as a collector of <a href="https://npshistory.com/brochures/">NPS brochures</a> and <a href="https://www.reddit.com/r/Trophies/">the almighty Platinum</a>. Add in some rookie-level hiking and skiing, and that’s my side hustle from research life.
+  In my free time, I love diving into visual art and vibing to some indie tunes—preferably with a good cup of coffee. My favorite artist is <a href="https://www.sugimotohiroshi.com/">Hiroshi Sugimoto</a>. I am also a fan of photography (<a href="/photos/">my photographs</a>) as well as a collector of <a href="https://npshistory.com/brochures/">NPS brochures</a> and <a href="https://www.reddit.com/r/Trophies/">the almighty Platinum</a>. Add in some rookie-level hiking and skiing, and that’s my side hustle from research life.
 introduction: >-
   My name is Xin Tong (Chinese: 仝鑫). I am currently an Image Scientist at <a href="https://www.apple.com/">Apple</a>. I got my Ph.D. in <a href="https://mede.caltech.edu/">Medical Engineering (MedE)</a> and <a href="https://www.ee.caltech.edu/">Electrical Engineering (EE)</a> at <a href="https://www.caltech.edu/">California Institute of Technology (Caltech)</a>. I was also a research scientist intern in Meta Reality Labs in 2024.
 
@@ -51,6 +51,7 @@ latest_posts:
 {% include section-quote.liquid quote=page.quotes.research %}
 <p class="research-context">My research spans three complementary directions in optical imaging.</p>
 <p class="research-goal">My long-term goal is to integrate frontier imaging modalities to explore and push their clinical translation.</p>
+{% include research-map.liquid %}
 </div>
 
 <ul class="research-directions">

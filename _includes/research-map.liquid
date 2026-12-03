@@ -1,0 +1,53 @@
+{% comment %}
+  Research map: where each research direction sits on the scale from organs
+  to single photons. Drawn on the 1-unit = 1-pixel grid of the homepage's
+  pixel art, so it stays crisp; the gray bars use the same 2px dither.
+{% endcomment %}
+<figure class="research-map">
+  <div class="research-map-scroll">
+    <svg
+      viewBox="8 0 328 184"
+      width="328"
+      height="184"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-labelledby="research-map-title research-map-desc"
+      shape-rendering="crispEdges"
+    >
+      <title id="research-map-title">Research map, from organs to photons</title>
+      <desc id="research-map-desc">
+        Photoacoustic imaging works at organ scale, quantum imaging spans whole organisms, cells and individual photons, and computational imaging runs across the whole range.
+      </desc>
+      <defs>
+        <pattern id="research-map-dither" width="4" height="4" patternUnits="userSpaceOnUse">
+          <rect width="2" height="2" fill="#1c1c1c" />
+          <rect x="2" y="2" width="2" height="2" fill="#1c1c1c" />
+        </pattern>
+      </defs>
+
+      <!-- Photoacoustic imaging: organ scale -->
+      <text class="research-map-label" x="8" y="28">Photoacoustic imaging</text>
+      <rect x="8" y="36" width="80" height="8" fill="url(#research-map-dither)" />
+
+      <!-- Quantum imaging: organisms to photons -->
+      <text class="research-map-label" x="96" y="72">Quantum imaging</text>
+      <rect x="96" y="80" width="232" height="8" fill="url(#research-map-dither)" />
+
+      <!-- Computational imaging: the thread across the whole range -->
+      <text class="research-map-label" x="8" y="116">Computational imaging</text>
+      <rect x="8" y="124" width="320" height="8" fill="#1c1c1c" />
+
+      <!-- Scale axis: organs (left) to photons (right) -->
+      <rect x="8" y="156" width="316" height="1" fill="#636363" />
+      <polygon points="320,152 328,156.5 320,161" fill="#636363" />
+      <rect x="48" y="152" width="1" height="9" fill="#636363" />
+      <rect x="128" y="152" width="1" height="9" fill="#636363" />
+      <rect x="208" y="152" width="1" height="9" fill="#636363" />
+      <rect x="288" y="152" width="1" height="9" fill="#636363" />
+      <text class="research-map-tick" x="48" y="178" text-anchor="middle">Organs</text>
+      <text class="research-map-tick" x="128" y="178" text-anchor="middle">Organisms</text>
+      <text class="research-map-tick" x="208" y="178" text-anchor="middle">Cells</text>
+      <text class="research-map-tick" x="288" y="178" text-anchor="middle">Photons</text>
+    </svg>
+  </div>
+</figure>

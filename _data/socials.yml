@@ -2,6 +2,14 @@
 # the commented lines are the default social media links supported by the template
 # the socials will be displayed in the order they are defined here
 
+# Email, then professional profiles; shown with their names on the homepage.
+email: xintong.barry@gmail.com # your email address
+scholar_userid: d8NE864AAAAJ # your Google Scholar ID
+linkedin_username: xin-tong-2b66b313b # your LinkedIn user name
+orcid_id: 0000-0003-2002-5638 # your ORCID ID
+research_gate_profile: Xin-Tong-99 # your profile on ResearchGate
+instagram_id: barry_xtong # your instagram id
+
 # acm_id: # your dl.acm.org/profile/id
 # blogger_url: # your blogger URL
 # bluesky_url: # your bluesky URL
@@ -14,23 +22,18 @@
 # gitlab_username: # your GitLab user name
 # ieee_id: # your ieeexplore.ieee.org/author/id
 # inspirehep_id: 1010907 # Inspire HEP author ID
-instagram_id: barry_xtong # your instagram id
 # kaggle_id: # your kaggle id
 # keybase_username: # your keybase user name
 # lastfm_id: # your lastfm id
 # lattes_id: # your ID on Lattes (Brazilian Lattes CV)
 # leetcode_id: # your LeetCode id
-linkedin_username: xin-tong-2b66b313b # your LinkedIn user name
 # mastodon_username: # your mastodon instance+username in the format instance.tld/@username
 # medium_username: # your Medium username
-orcid_id: 0000-0003-2002-5638 # your ORCID ID
 # osf_id: # your OSF ID
 # pinterest_id: # your pinterest id
 # publons_id: # your ID on Publons
 # quora_username: # your Quora username
-research_gate_profile: Xin-Tong-99 # your profile on ResearchGate
 # rss_icon: true # comment this line to hide the RSS icon
-scholar_userid: d8NE864AAAAJ # your Google Scholar ID
 # scopus_id: # your profile on Scopus
 # semanticscholar_id: # your Semantic Scholar ID
 # spotify_id: # your spotify id
