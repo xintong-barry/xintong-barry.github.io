@@ -40,6 +40,11 @@ body:has(.photos-page)::before {
   color: var(--muted);
   @include italic-type(clamp(1.75rem, 3vw, 2.5rem));
   line-height: 1.1;
+  text-wrap: balance;
+}
+.photos-camera {
+  color: inherit; // _base.scss colours every span as body text
+  white-space: nowrap;
 }
 .photos-lede {
   max-width: 40rem;

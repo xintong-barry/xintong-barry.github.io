@@ -6,23 +6,19 @@ layout: default
   _plugins/photo-pages.rb builds from _data/photos.json (synced from Adobe
   Portfolio by bin/sync_photos.py) and _data/photo_overrides.yml.
 {% endcomment %}
-{% assign stats = site.data.photo_stats %}
 <link rel="preconnect" href="https://cdn.myportfolio.com">
 <div class="post photos-page">
   <header class="photos-hero">
     <h1>{{ page.heading | default: page.title }}</h1>
-    {% if stats %}
+    {% if page.cameras %}
       <p class="photos-sub">
-        {{ stats.series_count }} series,
-        {% if stats.first_year == stats.last_year -%}
-          {{ stats.last_year }}
-        {%- else -%}
-          {{ stats.first_year }}&ndash;{{ stats.last_year }}
-        {%- endif %}
+        Shot on
+        {% for camera in page.cameras -%}
+          <span class="photos-camera">{{ camera }}</span>
+          {%- if forloop.rindex == 2 %} and {% elsif forloop.last == false %}, {% endif -%}
+        {%- endfor -%}
+        .
       </p>
-    {% endif %}
-    {% if page.description %}
-      <p class="photos-lede">{{ page.description }}</p>
     {% endif %}
     {% include section-quote.liquid quote=page.quote %}
   </header>

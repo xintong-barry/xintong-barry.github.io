@@ -3,7 +3,13 @@ layout: photos
 title: Photos
 heading: Photographs
 permalink: /photos/
-description: Shot on Fujifilm X-T3 / GFX100 II, Hasselblad X2D 100C and DJI Mini 3 Pro.
+description: Photographs by Xin Tong.
+# Shown under the title as "Shot on A, B, C and D." Each camera stays on one line.
+cameras:
+  - Sony a7R V
+  - Fujifilm X-T3 / GFX100 II
+  - Hasselblad X2D 100C
+  - DJI Mini 3 Pro
 quote:
   text: "The camera is an instrument that teaches people how to see without a camera."
   author: Dorothea Lange

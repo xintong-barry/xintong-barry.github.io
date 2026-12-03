@@ -1,10 +1,8 @@
 # Builds the Photos section from _data/photos.json (synced from Adobe Portfolio
 # by bin/sync_photos.py) and the site-only tweaks in _data/photo_overrides.yml.
 #
-# Leaves for the templates:
-#   site.data.photo_years  - [{year, series: [...], photo_count}], newest year first
-#   site.data.photo_stats  - {series_count, photo_count, first_year, last_year}
-# and adds one page per series at /photos/<slug>/ with layout photo-series.
+# Leaves site.data.photo_years for the templates - [{year, series: [...],
+# photo_count}], newest year first - and adds one page per series at /photos/<slug>/ with layout photo-series.
 module PhotoPages
   class Generator < Jekyll::Generator
     safe true
@@ -38,12 +36,6 @@ module PhotoPages
       end
 
       site.data['photo_years'] = years
-      site.data['photo_stats'] = {
-        'series_count' => ordered.size,
-        'photo_count' => ordered.sum { |s| s['count'] },
-        'first_year' => years.last && years.last['year'],
-        'last_year' => years.first && years.first['year'],
-      }
       ordered.each { |s| site.pages << SeriesPage.new(site, s) }
     end
 
