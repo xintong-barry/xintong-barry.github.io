@@ -11,3 +11,4 @@ _sass/font-awesome/*.scss
 _sass/tabler-icons/*.scss
 _scripts/*
 .claude/**
+_data/photos.json

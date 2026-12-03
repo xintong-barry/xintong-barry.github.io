@@ -1,0 +1,60 @@
+---
+layout: default
+---
+{% comment %}
+  Photos index. Series come from site.data.photo_years, which
+  _plugins/photo-pages.rb builds from _data/photos.json (synced from Adobe
+  Portfolio by bin/sync_photos.py) and _data/photo_overrides.yml.
+{% endcomment %}
+<link rel="preconnect" href="https://cdn.myportfolio.com">
+<div class="post photos-page">
+  <header class="photos-hero">
+    <h1>{{ page.heading | default: page.title }}</h1>
+    {% if page.cameras %}
+      <p class="photos-sub">
+        Shot on
+        {% for camera in page.cameras -%}
+          <span class="photos-camera">{{ camera }}</span>
+          {%- if forloop.rindex == 2 %} and {% elsif forloop.last == false %}, {% endif -%}
+        {%- endfor -%}
+        .
+      </p>
+    {% endif %}
+    {% include section-quote.liquid quote=page.quote %}
+  </header>
+
+  {% for group in site.data.photo_years %}
+    <section class="photos-year" aria-labelledby="year-{{ group.year }}">
+      <div class="photos-year-head">
+        <h2 id="year-{{ group.year }}">{{ group.year }}</h2>
+        <span class="photos-meta">{{ group.series.size }} series &middot; {{ group.photo_count }} photographs</span>
+      </div>
+      <ul class="photos-grid">
+        {% for s in group.series %}
+          <li>
+            <a class="photos-card" href="{{ s.url | relative_url }}">
+              <span class="photos-cover">
+                <img
+                  src="{{ s.cover.src }}"
+                  srcset="{{ s.cover.srcset }}"
+                  sizes="(max-width: 719.98px) calc(50vw - 30px), (max-width: 1119.98px) calc(33vw - 40px), 340px"
+                  style="object-position: {{ s.cover.position }}"
+                  alt=""
+                  {% if forloop.parentloop.first == false or forloop.index > 6 %}
+                    loading="lazy"
+                  {% endif %}
+                  decoding="async"
+                >
+              </span>
+              <h3 class="photos-card-title">{{ s.title }}</h3>
+              <span class="photos-meta">
+                {{- s.count }}
+                {% if s.count == 1 %}photograph{% else %}photographs{% endif -%}
+              </span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+</div>
