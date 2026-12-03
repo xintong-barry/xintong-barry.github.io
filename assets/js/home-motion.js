@@ -1,6 +1,7 @@
-// Homepage motion. Blocks fade up into place as they scroll into the window
-// and fade away again once they leave it; the hero text fades and the snow
-// scene drifts slower than the page as you scroll past it.
+// Homepage motion. Blocks fade up into place the first time they scroll into
+// the window and then stay put, so scrolling back up to reread something never
+// makes it vanish; the hero text fades and the snow scene drifts slower than
+// the page as you scroll past it.
 //
 // Runs only when <html> has the home-motion class, which an inline script in
 // _layouts/about.liquid adds unless the reader prefers reduced motion. That
@@ -15,22 +16,19 @@
 
   // Keep in step with the motion section of _sass/_homepage.scss.
   var selector = [
-    ".hero-copy > *",
     ".hero-scene",
-    ".bio-strip",
     ".section-heading",
     ".section-quote",
     ".research-overview > p",
+    ".research-map",
     ".research-directions > li",
     ".publications ol.bibliography > li",
     ".news tr",
     ".personal-note",
   ].join(",");
 
-  // The hero lines arrive one after another.
-  home.querySelectorAll(".hero-copy > *").forEach(function (el, i) {
-    el.style.setProperty("--reveal-delay", (0.15 + 0.12 * i).toFixed(2) + "s");
-  });
+  // The first screen (name, portrait, bio) is there from the first paint;
+  // only the snow scene redraws in. Everything below arrives as you reach it.
 
   var observer = new IntersectionObserver(
     function (entries) {
@@ -39,11 +37,11 @@
         if (entry.isIntersecting) {
           el.classList.add("is-visible");
           el.removeAttribute("data-side");
-        } else {
-          el.classList.remove("is-visible");
-          // Left through the top: come back down from above, not up from below.
-          if (entry.boundingClientRect.top < 0) el.setAttribute("data-side", "above");
-          else el.removeAttribute("data-side");
+          observer.unobserve(el);
+        } else if (entry.boundingClientRect.top < 0) {
+          // Starts above the window (a jump link or restored scroll): when it
+          // comes into view, slide it down from above, not up from below.
+          el.setAttribute("data-side", "above");
         }
       });
     },

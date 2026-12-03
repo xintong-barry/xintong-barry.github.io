@@ -51,6 +51,7 @@ latest_posts:
 {% include section-quote.liquid quote=page.quotes.research %}
 <p class="research-context">My research spans three complementary directions in optical imaging.</p>
 <p class="research-goal">My long-term goal is to integrate frontier imaging modalities to explore and push their clinical translation.</p>
+{% include research-map.liquid %}
 </div>
 
 <ul class="research-directions">
